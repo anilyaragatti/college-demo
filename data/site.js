@@ -11,5 +11,7 @@ module.exports = {
   email: 'example@example.com',
   museumNote: 'Mathematics Museum donated by the 1999 batch alumni.',
   pages: require('./pages'),
-  home: require('./home')
+  home: require('./home'),
+  about: require('./about'),
+  academics: require('./academics')
 };
