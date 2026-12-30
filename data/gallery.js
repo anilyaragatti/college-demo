@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'College gallery',
   introduction: 'Explore campus spaces and student activities.',
   image: image('gallery-hero', 'hero-illustration.svg'),
-  imageAlt: 'College campus illustration placeholder',
+  imageAlt: 'College campus',
   sectionTitle: 'Photo gallery',
   sampleNote: 'Illustrations are placeholders until approved college photographs are available.',
   filters: [

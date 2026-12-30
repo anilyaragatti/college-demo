@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'Beyond the classroom',
   introduction: 'Explore service, sports and cultural activities at the college.',
   image: image('student-life-hero', 'campus-illustration.svg'),
-  imageAlt: 'Student group illustration placeholder',
+  imageAlt: 'Students on campus',
   activitiesTitle: 'Student activities',
   sampleNote: 'Activity descriptions and event dates are samples for management review.',
   activities: [

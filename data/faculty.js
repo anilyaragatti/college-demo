@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'People of the college',
   introduction: 'Meet the teaching community across Arts and Commerce.',
   image: image('faculty-hero', 'faculty-silhouette.svg'),
-  imageAlt: 'Abstract faculty silhouette placeholder',
+  imageAlt: 'Abstract faculty silhouette',
   silhouette: '/images/faculty-silhouette.svg',
   sectionTitle: 'Faculty by department',
   sampleNote: 'Names, designations and qualifications below are placeholders for management review.',

@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'Learning at the college',
   introduction: 'Explore undergraduate programmes in Arts and Commerce.',
   image: image('academics-students', 'campus-illustration.svg'),
-  imageAlt: 'Students learning together illustration or photograph',
+  imageAlt: 'Students learning together',
   programmesTitle: 'Undergraduate programmes',
   sampleNote: 'Programme details, departments and calendar entries are samples pending college confirmation.',
   programmes: [

@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'Our story',
   introduction: 'The story of Shri Basaveshwar Shikshan Samsthe, Kalloli.',
   image: image('about-campus', 'hero-illustration.svg'),
-  imageAlt: 'Campus illustration or photograph',
+  imageAlt: 'College campus',
   timelineTitle: 'From primary school to graduation',
   timeline: [
     { period: '1988', title: 'A small beginning', text: 'The trust was founded as a small primary school in Kalloli.' },

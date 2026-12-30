@@ -26,7 +26,9 @@
     caption.textContent = tile.querySelector('figcaption').textContent;
   }
 
-  tiles.forEach(tile => tile.querySelector('button').addEventListener('click', event => {
+  tiles.forEach(tile => tile.querySelector('[data-gallery-open]').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
     opener = event.currentTarget;
     display(visible.indexOf(tile));
     dialog.showModal();

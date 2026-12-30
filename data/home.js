@@ -27,6 +27,12 @@ module.exports = {
     { figure: '1999', label: 'Batch donated our museum' }
   ],
   campusTitle: 'Learn. Participate. Grow.',
+  stripLabels: { pause: 'Pause photo strip', play: 'Play photo strip' },
+  strip: [
+    { image: image('about', 'hero-illustration.svg'), alt: 'College campus' },
+    { image: image('museum', 'museum-illustration.svg'), alt: 'Mathematics Museum' },
+    { image: image('campus-life', 'campus-illustration.svg'), alt: 'Students on campus' }
+  ],
   closingTitle: 'Starts here.',
   images: {
     hero: image('hero', 'hero-illustration.svg'),

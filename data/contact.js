@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'Get in touch',
   introduction: 'Find the college office and contact details.',
   image: image('contact-campus', 'hero-illustration.svg'),
-  imageAlt: 'Campus illustration placeholder',
+  imageAlt: 'College campus',
   detailsTitle: 'College office',
   labels: { address: 'Address', phone: 'Phone', email: 'Email', hours: 'Office hours (sample)' },
   hours: 'Monday to Saturday, 10 AM to 5 PM',

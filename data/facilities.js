@@ -5,7 +5,7 @@ module.exports = {
   kicker: 'Learning spaces',
   introduction: 'Explore the facilities of Shri Basaveshwar Shikshan Samsthe, Kalloli.',
   image: image('facilities-campus', 'hero-illustration.svg'),
-  imageAlt: 'Campus illustration placeholder',
+  imageAlt: 'College campus',
   sectionTitle: 'Facilities of the trust',
   sectionIntro: 'These facilities belong to the trust. Contact the college for details about access and timings.',
   spaces: [

@@ -5,7 +5,7 @@
     <% const content = site.studentLife; %>
     <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
     <%- include('partials/header', { pages: site.pages }) %>
-    <main>
+    <main id="main-content" tabindex="-1">
       <%- include('partials/page-hero', { content }) %>
       <section class="inner-section site-shell" aria-labelledby="activities-title">
         <h2 id="activities-title"><%= content.activitiesTitle %></h2><p class="section-note"><%= content.sampleNote %></p>
@@ -26,6 +26,6 @@
       </section>
     </main>
     <%- include('partials/footer', { pages: site.pages }) %>
-    <script src="/js/site.js" defer></script>
+    <script src="/js/site.js" async></script>
   </body>
 </html>

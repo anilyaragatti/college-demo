@@ -4,12 +4,12 @@
   <body>
     <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
     <%- include('partials/header', { pages: site.pages }) %>
-    <main class="placeholder-main">
+    <main id="main-content" tabindex="-1" class="placeholder-main">
       <p class="eyebrow">Shri Basaveshwar Arts &amp; Commerce Degree College, Kalloli</p>
       <h1><%= page.title %></h1>
       <p>Placeholder page. Content will be added in a later task.</p>
     </main>
     <%- include('partials/footer', { pages: site.pages }) %>
-    <script src="/js/site.js" defer></script>
+    <script src="/js/site.js" async></script>
   </body>
 </html>
