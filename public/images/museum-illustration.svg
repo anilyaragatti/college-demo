@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="t d">
+  <title id="t">Mathematics Museum illustration</title><desc id="d">A geometric wireframe sphere displayed in a warm museum-like space.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#d5d0e7"/><stop offset="1" stop-color="#c5b6ae"/></linearGradient></defs>
+  <rect width="900" height="540" fill="url(#bg)"/><path d="M0 395h900v145H0z" fill="#c4b5ad"/><path d="M103 79h694v316H103z" fill="#f1ece6" opacity=".65"/>
+  <path d="M150 80v315M750 80v315M103 80h694" fill="none" stroke="#9d9396" stroke-width="10" opacity=".55"/>
+  <ellipse cx="450" cy="416" rx="230" ry="34" fill="#817689" opacity=".28"/><path d="M343 355h214l29 50H314z" fill="#7c6cc4" opacity=".74"/><path d="M371 352h158v-13H371z" fill="#ede8e2"/>
+  <g fill="none" stroke="#61577c" stroke-width="4"><circle cx="450" cy="238" r="116"/><ellipse cx="450" cy="238" rx="49" ry="116"/><ellipse cx="450" cy="238" rx="87" ry="116"/><ellipse cx="450" cy="238" rx="116" ry="48"/><ellipse cx="450" cy="238" rx="116" ry="83"/><path d="m368 156 164 164m0-164L368 320M335 197l230 82m0-82-230 82M450 122v232"/></g>
+  <circle cx="450" cy="238" r="7" fill="#7c6cc4"/>
+</svg>

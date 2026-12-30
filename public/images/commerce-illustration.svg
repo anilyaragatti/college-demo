@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
+  <title id="t">Commerce course illustration placeholder</title><desc id="d">A calculator, notebook and pencil arranged on a desk, illustrated in soft colors.</desc>
+  <rect width="800" height="360" fill="#d8e0e2"/><path d="M0 0h800v225c-180 55-321 36-450 3S114 187 0 241Z" fill="#ecede9"/><path d="M0 256c185-67 317-40 457-3s230 28 343-11v118H0Z" fill="#b8c5c8"/>
+  <ellipse cx="412" cy="281" rx="264" ry="31" fill="#85959c" opacity=".35"/>
+  <g transform="rotate(-8 385 184)"><rect x="236" y="82" width="300" height="202" rx="14" fill="#f9f6ef" stroke="#7f929a" stroke-width="5"/><rect x="258" y="103" width="256" height="44" rx="5" fill="#28384a"/><path d="M278 124h71M368 124h31M418 124h73" stroke="#dce0e4" stroke-width="5"/><g fill="#c8d1d3"><rect x="265" y="166" width="42" height="34" rx="4"/><rect x="319" y="166" width="42" height="34" rx="4"/><rect x="373" y="166" width="42" height="34" rx="4"/><rect x="427" y="166" width="42" height="34" rx="4"/><rect x="265" y="215" width="42" height="34" rx="4"/><rect x="319" y="215" width="42" height="34" rx="4"/><rect x="373" y="215" width="42" height="34" rx="4"/><rect x="427" y="215" width="42" height="34" rx="4"/></g></g>
+  <path d="m565 64 30 12-115 237-28-13z" fill="#7c6cc4"/><path d="m565 64 30 12-8 25-30-13z" fill="#e5bd85"/>
+</svg>

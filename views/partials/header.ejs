@@ -1,0 +1,18 @@
+<div class="contact-bar" id="top">
+  <div class="site-shell contact-bar__inner">
+    <span>Kalloli <span aria-hidden="true">·</span> Belagavi, Karnataka</span>
+    <div class="contact-bar__details"><a href="tel:<%= site.phone %>">Call <%= site.phone %></a><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="site-shell site-header__inner">
+    <a class="brand" href="/" aria-label="<%= site.name %> home"><span class="brand__mark" aria-hidden="true">SB</span><span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Open menu</span></button>
+    <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+      <a href="/" <%- title === 'Home' ? 'aria-current="page"' : '' %>>Home</a>
+      <% pages.forEach(item => { if (item.path !== '/') { %><a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a><% } }) %>
+    </nav>
+    <a class="header-apply" href="/admissions">Apply Now <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="header-progress" aria-hidden="true"><span></span></div>
+</header>

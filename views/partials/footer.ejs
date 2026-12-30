@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <div class="site-shell site-footer__main">
+    <div class="site-footer__brand"><a class="brand brand--footer" href="/"><span class="brand__mark" aria-hidden="true">SB</span><span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span></a><p>Part of <%= site.institution %>.</p></div>
+    <div><h2>Explore</h2><ul class="footer-links"><% pages.forEach(item => { %><li><a href="<%= item.path %>"><%= item.navLabel %></a></li><% }) %></ul></div>
+    <div><h2>Visit</h2><address><%= site.address %></address><p><a href="tel:<%= site.phone %>"><%= site.phone %></a><br><a href="mailto:<%= site.email %>"><%= site.email %></a></p></div>
+  </div>
+  <div class="site-shell site-footer__bottom"><span>© <%= new Date().getFullYear() %> Shri Basaveshwar Arts &amp; Commerce Degree College</span><a href="#top">Back to top ↑</a></div>
+</footer>

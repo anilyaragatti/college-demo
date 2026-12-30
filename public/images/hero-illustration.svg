@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Campus illustration placeholder</title><desc id="desc">An original, stylized college building beneath a soft evening sky.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c8d1df"/><stop offset=".65" stop-color="#e8d6c9"/><stop offset="1" stop-color="#a9b19d"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#efe5dc"/><stop offset="1" stop-color="#c9b9ae"/></linearGradient>
+    <linearGradient id="shadow" x2="1" y2="0"><stop stop-color="#0f1c2e" stop-opacity=".63"/><stop offset="1" stop-color="#0f1c2e" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/><circle cx="1260" cy="140" r="105" fill="#f2e5d1" opacity=".7"/>
+  <path d="M0 490 205 440l74 49 108-85 121 90 95-55 180 74 170-83 151 58 126-50 171 84v378H0Z" fill="#6f806d" opacity=".45"/>
+  <path d="M293 340h1100v421H293z" fill="url(#wall)"/><path d="M258 334 846 208l591 126Z" fill="#8b817d"/><path d="m301 340 545-112v42L301 382z" fill="#a79b95"/>
+  <path d="M338 411h1015v32H338zM338 548h1015v28H338zM338 680h1015v26H338z" fill="#ae9f97"/>
+  <path d="M371 456h92v81h-92zM500 456h92v81h-92zM629 456h92v81h-92zM758 456h92v81h-92zM887 456h92v81h-92zM1016 456h92v81h-92zM1145 456h92v81h-92zM1274 456h47v81h-47z" fill="#486074"/>
+  <path d="M371 591h92v80h-92zM500 591h92v80h-92zM629 591h92v80h-92zM887 591h92v80h-92zM1016 591h92v80h-92zM1145 591h92v80h-92z" fill="#52677a"/>
+  <path d="M758 578h91v183h-91z" fill="#8e776d"/><path d="M781 607h45v68h-45z" fill="#50667a"/>
+  <path d="M0 720h1600v180H0z" fill="#74876a"/><path d="M0 781c231-66 393-44 583 13s376 76 546 23 289-69 471-43v126H0Z" fill="#84916e"/>
+  <g fill="#445c4a"><circle cx="125" cy="558" r="116"/><circle cx="210" cy="527" r="91"/><circle cx="1472" cy="495" r="118"/><circle cx="1375" cy="528" r="81"/></g>
+  <g fill="#586e54"><circle cx="73" cy="629" r="77"/><circle cx="1540" cy="608" r="89"/></g>
+  <path d="M0 0h940L480 900H0Z" fill="url(#shadow)" opacity=".88"/>
+  <path d="M315 793h1060l-89 107H201z" fill="#c5b4a3" opacity=".62"/>
+</svg>

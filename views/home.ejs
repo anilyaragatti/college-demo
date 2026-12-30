@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title }) %>
+  <body>
+    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+    <%- include('partials/header', { pages: site.pages }) %>
+    <main>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <img class="home-hero__image" src="<%= site.home.images.hero %>" alt="Campus visual">
+        <div class="home-hero__shade"></div>
+        <div class="site-shell home-hero__content">
+          <p class="eyebrow eyebrow--light"><span><%= site.home.welcome %></span></p>
+          <h1 id="hero-title"><%= site.home.headline[0] %><br><%= site.home.headline[1] %> <em><%= site.home.headline[2] %></em></h1>
+          <p class="home-hero__intro"><%= site.home.intro %></p>
+          <div class="button-row">
+            <a class="button button--purple" href="/about">Explore College <span aria-hidden="true">→</span></a>
+            <a class="button button--outline-light" href="/admissions">Admissions <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="site-shell stats-shell">
+          <div class="stats-card" aria-label="College facts">
+            <% site.home.stats.forEach(stat => { %>
+              <div class="stat"><span class="stat__figure"><%= stat.figure %></span><span class="stat__label"><%= stat.label %></span></div>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-section section-space" id="about">
+        <div class="intro-section__visual">
+          <img src="<%= site.home.images.about %>" alt="College campus visual">
+          <a class="circle-link circle-link--light" href="/about" aria-label="Learn more about the college">↗</a>
+        </div>
+        <div class="site-shell intro-section__content">
+          <div class="section-kicker">About our college</div>
+          <h2><%= site.home.aboutTitle %></h2>
+          <p><%= site.home.aboutCopy %></p>
+          <a class="button button--navy" href="/about">Know More <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="site-shell courses-section" id="courses">
+          <div class="courses-section__heading">
+            <div><div class="section-kicker">Our courses</div><h2>Explore your path</h2><p><%= site.home.coursesIntro %></p></div>
+            <a class="text-link" href="/academics">View all courses <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="course-grid">
+            <% site.home.courses.forEach(course => { %>
+              <a class="course-card" href="/academics"><img src="<%= course.image %>" alt=""><span class="course-card__info"><span><strong><%= course.name %></strong><small><%= course.fullName %></small></span><span class="circle-link" aria-hidden="true">→</span></span></a>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="museum-section section-space" id="mathematics-museum">
+        <div class="site-shell museum-section__inner">
+          <div class="museum-section__image"><img src="<%= site.home.images.museum %>" alt="Mathematics Museum visual"></div>
+          <div class="museum-section__copy"><div class="section-kicker">A place for curiosity</div><h2>Mathematics<br>Museum</h2><p><%= site.museumNote %></p><a class="text-link" href="/facilities">Learn more <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <section class="campus-section" id="campus-life">
+        <div class="campus-section__copy"><div class="section-kicker section-kicker--light">Campus life</div><h2><%= site.home.campusTitle %></h2><p>A glimpse of life at Shri Basaveshwar Arts &amp; Commerce Degree College.</p><a class="button button--outline-light" href="/student-life">Explore more <span aria-hidden="true">→</span></a></div>
+        <div class="campus-section__image"><img src="<%= site.home.images.campus %>" alt="Campus life visual"></div>
+      </section>
+
+      <section class="closing-banner">
+        <img src="<%= site.home.images.hero %>" alt="" aria-hidden="true">
+        <div class="closing-banner__shade"></div>
+        <div class="site-shell closing-banner__content"><div><div class="section-kicker section-kicker--light">Your next chapter</div><h2><%= site.home.closingTitle %></h2><p>Discover Shri Basaveshwar Arts &amp; Commerce Degree College, Kalloli.</p></div><a class="button button--purple" href="/admissions">Apply Now <span aria-hidden="true">→</span></a></div>
+      </section>
+    </main>
+    <%- include('partials/footer', { pages: site.pages }) %>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>
