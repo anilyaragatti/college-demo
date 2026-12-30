@@ -12,7 +12,7 @@ module.exports = {
     { name: 'Library', text: 'A space for reading, reference and independent study.', image: image('library', 'library-placeholder.svg'), alt: 'Library image placeholder' },
     { name: 'Digital Library', text: 'A resource for accessing digital learning material.', image: image('digital-library', 'library-placeholder.svg'), alt: 'Digital library image placeholder' },
     { name: 'Smart Boards', text: 'Classroom tools for presenting learning material.', image: image('smart-boards', 'classroom-placeholder.svg'), alt: 'Smart board image placeholder' },
-    { name: 'Computer Lab', text: 'A space for computer based learning and practice.', image: image('computer-lab', 'classroom-placeholder.svg'), alt: 'Computer lab image placeholder' },
+    { name: 'Computer Lab', text: 'A space for learning and practice on computers.', image: image('computer-lab', 'classroom-placeholder.svg'), alt: 'Computer lab image placeholder' },
     { name: 'Coaching Centre', text: 'A space for additional learning support.', image: image('coaching-centre', 'classroom-placeholder.svg'), alt: 'Coaching centre image placeholder' },
     { name: 'Sports Grounds', text: 'Outdoor space for sports and physical activity.', image: image('sports-grounds', 'sports-placeholder.svg'), alt: 'Sports grounds illustration placeholder' },
     { name: 'Canteen', text: 'A place for refreshments during the college day.', image: image('canteen', 'canteen-placeholder.svg'), alt: 'Canteen image placeholder' }
