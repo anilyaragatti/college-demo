@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title, pageStyles: true, featureStyles: true }) %>
+  <body>
+    <% const content = site.admissions; %>
+    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+    <%- include('partials/header', { pages: site.pages }) %>
+    <main>
+      <%- include('partials/page-hero', { content }) %>
+      <section class="inner-section site-shell" aria-labelledby="steps-title">
+        <h2 id="steps-title"><%= content.stepsTitle %></h2>
+        <ol class="admission-steps">
+          <% content.steps.forEach((step, index) => { %><li><span class="admission-step__number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span><span><%= step %></span></li><% }) %>
+        </ol>
+      </section>
+      <section class="inner-section inner-section--tint" aria-labelledby="information-title">
+        <div class="site-shell"><h2 id="information-title"><%= content.detailsTitle %></h2><p class="section-note"><%= content.sampleNote %></p>
+          <div class="admission-accordions">
+            <% content.sections.forEach(section => { %>
+              <details class="admission-detail">
+                <summary><%= section.title %></summary>
+                <div class="admission-detail__body">
+                  <% if (section.type === 'table') { %>
+                    <div class="table-scroll"><table><caption><%= section.heading %></caption>
+                      <thead><tr><% section.columns.forEach(column => { %><th scope="col"><%= column %></th><% }) %></tr></thead>
+                      <tbody><% section.rows.forEach(row => { %><tr><% row.forEach(cell => { %><td><%= cell %></td><% }) %></tr><% }) %></tbody>
+                    </table></div>
+                  <% } else { %>
+                    <ul><% section.items.forEach(item => { %><li><%= item %></li><% }) %></ul>
+                  <% } %>
+                </div>
+              </details>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+      <section class="inner-section site-shell" aria-labelledby="office-title">
+        <div class="admission-contact"><div><h2 id="office-title"><%= content.contactTitle %></h2><p><%= content.contactText %></p></div>
+          <a class="button button--navy" href="tel:<%= site.phone %>"><%= content.callLabel %> <span aria-hidden="true">→</span></a>
+          <span class="admission-contact__phone"><%= site.phone %></span>
+        </div>
+      </section>
+    </main>
+    <%- include('partials/footer', { pages: site.pages }) %>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>

@@ -19,3 +19,16 @@ The following homepage labels and copy are illustrative and need management veri
 - The department list is illustrative and requires confirmation.
 - All month ranges and events in the academic calendar are sample entries. Replace them with the approved schedule.
 - `about-campus` and `academics-students` images may be supplied in `public/images`. Until then, the site uses original illustrations.
+
+## Faculty
+
+- All `Faculty Name` entries, department assignments, designations and qualifications are placeholders.
+- `Principal Name` and the principal’s message are samples for management review.
+- The faculty silhouettes are abstract placeholders.
+
+## Admissions
+
+- Eligibility, document requirements and admission instructions are drafts for office confirmation.
+- All fees and dates in the sample tables for 2027–28 are illustrative and require approval.
+- Scholarship availability is unverified. The page directs visitors to the office.
+- `admissions-students` may be added to `public/images` as a photograph. The current image is an illustration.

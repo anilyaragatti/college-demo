@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title, pageStyles: true, featureStyles: true }) %>
+  <body>
+    <% const content = site.faculty; %>
+    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+    <%- include('partials/header', { pages: site.pages }) %>
+    <main>
+      <%- include('partials/page-hero', { content }) %>
+      <section class="inner-section site-shell faculty-directory" aria-labelledby="faculty-title">
+        <h2 id="faculty-title"><%= content.sectionTitle %></h2>
+        <p class="section-note"><%= content.sampleNote %></p>
+        <div class="faculty-filters" role="group" aria-label="<%= content.labels.filter %>">
+          <button type="button" data-department-filter="all" aria-pressed="true"><%= content.allLabel %></button>
+          <% content.departments.forEach(department => { %><button type="button" data-department-filter="<%= department.id %>" aria-pressed="false"><%= department.name %></button><% }) %>
+        </div>
+        <% content.departments.forEach(department => { %>
+          <section class="faculty-group" data-faculty-group="<%= department.id %>">
+            <h3><%= department.name %></h3>
+            <div class="faculty-grid">
+              <% department.faculty.forEach(person => { %>
+                <article class="faculty-card">
+                  <div class="faculty-card__visual" aria-hidden="true"><img src="<%= content.silhouette %>" alt=""></div>
+                  <div class="faculty-card__copy"><h4><%= person.name %></h4>
+                    <dl><dt><%= content.labels.designation %></dt><dd><%= person.designation %></dd><dt><%= content.labels.qualification %></dt><dd><%= person.qualification %></dd></dl>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          </section>
+        <% }) %>
+      </section>
+      <section class="inner-section inner-section--tint" aria-labelledby="principal-title">
+        <div class="site-shell principal-panel">
+          <div class="principal-panel__visual" aria-hidden="true"><img src="<%= content.silhouette %>" alt=""></div>
+          <div><p class="section-kicker"><%= content.principal.role %></p><h2 id="principal-title"><%= content.principal.name %></h2>
+            <p class="section-note"><%= content.principal.note %></p><p><%= content.principal.message %></p></div>
+        </div>
+      </section>
+    </main>
+    <%- include('partials/footer', { pages: site.pages }) %>
+    <script src="/js/site.js" defer></script>
+    <script src="/js/faculty.js" defer></script>
+  </body>
+</html>

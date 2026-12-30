@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+  <title id="title">Abstract faculty silhouette placeholder</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9e3f3"/><stop offset="1" stop-color="#d5dce7"/></linearGradient></defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="178" r="142" fill="#f3eff7" opacity=".65"/>
+  <circle cx="320" cy="142" r="54" fill="#8e83b4"/>
+  <path d="M207 320c5-70 50-109 113-109s108 39 113 109l4 23H203z" fill="#776b9e"/>
+  <path d="M0 366c160-19 315-20 640 0v34H0z" fill="#c2b8d9" opacity=".65"/>
+</svg>

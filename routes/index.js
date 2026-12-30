@@ -4,7 +4,7 @@ const pages = require('../data/pages');
 
 for (const page of pages) {
   router.get(page.path, (req, res) => {
-    const view = { '/': 'home', '/about': 'about', '/academics': 'academics' }[page.path] || 'page';
+    const view = { '/': 'home', '/about': 'about', '/academics': 'academics', '/faculty': 'faculty', '/admissions': 'admissions' }[page.path] || 'page';
     res.render(view, { title: page.title, page });
   });
 }

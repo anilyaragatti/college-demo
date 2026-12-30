@@ -13,5 +13,7 @@ module.exports = {
   pages: require('./pages'),
   home: require('./home'),
   about: require('./about'),
-  academics: require('./academics')
+  academics: require('./academics'),
+  faculty: require('./faculty'),
+  admissions: require('./admissions')
 };
