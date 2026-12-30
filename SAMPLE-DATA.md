@@ -43,3 +43,15 @@ The following homepage labels and copy are illustrative and need management veri
 - NSS, sports and cultural activity descriptions are samples pending college review.
 - All event names, dates and descriptions are proposed examples, not confirmed events.
 - Student life and gallery images are illustrations until approved photos are supplied as `student-life-hero`, `nss-activity`, `student-sports` and `cultural-activity` in `public/images`.
+
+## Gallery
+
+- Gallery images are illustrations and captions are examples until approved photographs are supplied.
+- Use `gallery-hero`, `gallery-campus`, `gallery-library`, `gallery-museum`, `gallery-orientation`, `gallery-sports`, `gallery-nss` and `gallery-cultural` in `public/images`.
+
+## Contact
+
+- `example@example.com` is the sample email address.
+- Monday to Saturday, 10 AM to 5 PM are sample office hours. Confirm with the college.
+- The map searches for Kalloli 591224. The exact college location is unconfirmed.
+- `contact-campus` may be supplied as a campus photograph in `public/images`.

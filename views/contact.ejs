@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title, pageStyles: true, galleryStyles: true }) %>
+  <body>
+    <% const content = site.contact; %>
+    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+    <%- include('partials/header', { pages: site.pages }) %>
+    <main>
+      <%- include('partials/page-hero', { content }) %>
+      <section class="inner-section site-shell contact-layout" aria-labelledby="office-title">
+        <div class="contact-details"><h2 id="office-title"><%= content.detailsTitle %></h2>
+          <dl>
+            <dt><%= content.labels.address %></dt><dd><address><%= site.address %></address></dd>
+            <dt><%= content.labels.phone %></dt><dd><a href="tel:<%= site.phone %>"><%= site.phone %></a></dd>
+            <dt><%= content.labels.email %></dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd>
+            <dt><%= content.labels.hours %></dt><dd><%= content.hours %><p><%= content.hoursNote %></p></dd>
+          </dl>
+        </div>
+        <div class="contact-map"><h2><%= content.mapTitle %></h2><p><%= content.mapNote %></p>
+          <iframe src="<%= content.mapUrl %>" title="<%= content.mapTitle %> — <%= content.mapQuery %>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <a class="text-link" href="<%= content.mapLink %>" target="_blank" rel="noopener noreferrer"><%= content.mapLinkLabel %> <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+    <%- include('partials/footer', { pages: site.pages }) %>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>

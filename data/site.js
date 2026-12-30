@@ -17,5 +17,7 @@ module.exports = {
   faculty: require('./faculty'),
   admissions: require('./admissions'),
   facilities: require('./facilities'),
-  studentLife: require('./student-life')
+  studentLife: require('./student-life'),
+  gallery: require('./gallery'),
+  contact: require('./contact')
 };
