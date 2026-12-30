@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="t">
+  <title id="t">Classroom technology illustration placeholder</title>
+  <rect width="600" height="300" fill="#dce2e9"/><path d="M0 235h600v65H0z" fill="#b7c2ce"/>
+  <rect x="110" y="35" width="380" height="175" rx="8" fill="#53677d"/><rect x="124" y="49" width="352" height="146" fill="#a6b5c6"/>
+  <path d="M154 80h132v8H154zM154 103h211v6H154zM154 124h172v6H154z" fill="#71859b"/>
+  <path d="M292 210h16v37h-16zM253 244h94v8h-94z" fill="#53677d"/>
+</svg>

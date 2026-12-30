@@ -32,3 +32,14 @@ The following homepage labels and copy are illustrative and need management veri
 - All fees and dates in the sample tables for 2027–28 are illustrative and require approval.
 - Scholarship availability is unverified. The page directs visitors to the office.
 - `admissions-students` may be added to `public/images` as a photograph. The current image is an illustration.
+
+## Facilities
+
+- Facility descriptions are general draft copy. Access and timings require trust confirmation.
+- Campus, library, digital library, smart board, computer lab, coaching centre, sports grounds, canteen and museum illustrations are placeholders. Replace them with approved photos in `public/images`.
+
+## Student Life
+
+- NSS, sports and cultural activity descriptions are samples pending college review.
+- All event names, dates and descriptions are proposed examples, not confirmed events.
+- Student life and gallery images are illustrations until approved photos are supplied as `student-life-hero`, `nss-activity`, `student-sports` and `cultural-activity` in `public/images`.

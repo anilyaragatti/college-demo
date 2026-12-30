@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title, pageStyles: true, lifeStyles: true }) %>
+  <body>
+    <% const content = site.facilities; %>
+    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+    <%- include('partials/header', { pages: site.pages }) %>
+    <main>
+      <%- include('partials/page-hero', { content }) %>
+      <section class="inner-section site-shell" aria-labelledby="spaces-title">
+        <h2 id="spaces-title"><%= content.sectionTitle %></h2><p class="section-note"><%= content.sectionIntro %></p>
+        <div class="facility-grid">
+          <% content.spaces.forEach(space => { %>
+            <article class="facility-card"><figure><img src="<%= space.image %>" alt="<%= space.alt %>" loading="lazy"></figure>
+              <div class="facility-card__copy"><h3><%= space.name %></h3><p><%= space.text %></p></div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+      <section class="inner-section inner-section--tint" aria-labelledby="museum-title">
+        <div class="site-shell facility-feature"><div class="facility-feature__image"><img src="<%= content.museum.image %>" alt="<%= content.museum.alt %>" loading="lazy"></div>
+          <div><p class="section-kicker"><%= content.museum.kicker %></p><h2 id="museum-title"><%= content.museum.title %></h2><p><%= content.museum.text %></p></div>
+        </div>
+      </section>
+    </main>
+    <%- include('partials/footer', { pages: site.pages }) %>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>
