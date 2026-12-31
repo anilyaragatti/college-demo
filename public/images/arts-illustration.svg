@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="t d">
   <title id="t">Arts course illustration placeholder</title><desc id="d">An open book and writing tools on a warm desk, illustrated in soft colors.</desc>
-  <rect width="800" height="360" fill="#d9d3e7"/><path d="M0 250c154-61 297-67 457-19s237 37 343-9v138H0Z" fill="#b6aacd"/>
-  <path d="M0 0h800v212c-145-12-249 10-379 45S150 270 0 237Z" fill="#ece8ed"/>
-  <ellipse cx="403" cy="267" rx="260" ry="38" fill="#968aa8" opacity=".35"/>
-  <path d="M179 98c78-24 150-6 221 50v125c-70-56-143-72-221-49z" fill="#fffaf2" stroke="#8b7899" stroke-width="5"/>
-  <path d="M621 98c-78-24-150-6-221 50v125c70-56 143-72 221-49z" fill="#f7efe6" stroke="#8b7899" stroke-width="5"/>
-  <path d="M400 146v127M213 139l138 45M213 170l138 45M213 200l138 44M587 139l-138 45M587 170l-138 45M587 200l-138 44" fill="none" stroke="#c3b6c8" stroke-width="4"/>
-  <path d="m120 78 38-21 152 265-37 22z" fill="#7c6cc4"/><path d="m130 73 20-12 152 265-20 11z" fill="#a99ae0"/>
+  <rect width="800" height="360" fill="#ded7ca"/><path d="M0 250c154-61 297-67 457-19s237 37 343-9v138H0Z" fill="#b9a78c"/>
+  <path d="M0 0h800v212c-145-12-249 10-379 45S150 270 0 237Z" fill="#ede8df"/>
+  <ellipse cx="403" cy="267" rx="260" ry="38" fill="#998972" opacity=".35"/>
+  <path d="M179 98c78-24 150-6 221 50v125c-70-56-143-72-221-49z" fill="#fffaf2" stroke="#8d795d" stroke-width="5"/>
+  <path d="M621 98c-78-24-150-6-221 50v125c70-56 143-72 221-49z" fill="#f7efe6" stroke="#8d795d" stroke-width="5"/>
+  <path d="M400 146v127M213 139l138 45M213 170l138 45M213 200l138 44M587 139l-138 45M587 170l-138 45M587 200l-138 44" fill="none" stroke="#c3b29a" stroke-width="4"/>
+  <path d="m120 78 38-21 152 265-37 22z" fill="#8f6b24"/><path d="m130 73 20-12 152 265-20 11z" fill="#b69a60"/>
 </svg>

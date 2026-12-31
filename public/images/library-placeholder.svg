@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="t">
   <title id="t">Library illustration placeholder</title>
-  <rect width="600" height="300" fill="#e4e0ec"/><path d="M0 250h600v50H0z" fill="#c3b8cb"/>
-  <path d="M65 40h470v212H65z" fill="#8c7b93"/><path d="M78 52h444v187H78z" fill="#b9aabd"/>
-  <g fill="#796a85"><path d="M90 72h23v66H90zM118 61h19v77h-19zM143 75h30v63h-30zM183 66h23v72h-23zM224 72h20v66h-20zM254 62h29v76h-29zM295 79h19v59h-19zM330 65h25v73h-25zM365 72h22v66h-22zM398 60h30v78h-30zM447 74h22v64h-22zM481 67h27v71h-27z"/></g>
-  <g fill="#9c8497"><path d="M92 166h26v62H92zM128 157h21v71h-21zM162 168h26v60h-26zM205 155h24v73h-24zM245 166h31v62h-31zM303 158h21v70h-21zM339 168h26v60h-26zM378 154h27v74h-27zM424 165h24v63h-24zM464 158h38v70h-38z"/></g>
-  <path d="M73 138h454v11H73zM73 228h454v11H73z" fill="#8c7b93"/>
+  <rect width="600" height="300" fill="#e7e0d3"/><path d="M0 250h600v50H0z" fill="#c5b49c"/>
+  <path d="M65 40h470v212H65z" fill="#8e7c61"/><path d="M78 52h444v187H78z" fill="#bbaa90"/>
+  <g fill="#79684d"><path d="M90 72h23v66H90zM118 61h19v77h-19zM143 75h30v63h-30zM183 66h23v72h-23zM224 72h20v66h-20zM254 62h29v76h-29zM295 79h19v59h-19zM330 65h25v73h-25zM365 72h22v66h-22zM398 60h30v78h-30zM447 74h22v64h-22zM481 67h27v71h-27z"/></g>
+  <g fill="#a18970"><path d="M92 166h26v62H92zM128 157h21v71h-21zM162 168h26v60h-26zM205 155h24v73h-24zM245 166h31v62h-31zM303 158h21v70h-21zM339 168h26v60h-26zM378 154h27v74h-27zM424 165h24v63h-24zM464 158h38v70h-38z"/></g>
+  <path d="M73 138h454v11H73zM73 228h454v11H73z" fill="#8e7c61"/>
 </svg>

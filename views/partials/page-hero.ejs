@@ -1,11 +1,14 @@
 <section class="inner-hero" aria-labelledby="inner-title">
-  <div class="site-shell inner-hero__layout">
+  <div class="site-shell inner-hero__layout<%= content.image ? '' : ' inner-hero__layout--text-only' %>">
     <div class="inner-hero__copy">
       <p class="section-kicker"><%= content.kicker %></p>
       <h1 id="inner-title"><%= content.title %></h1>
       <p><%= content.introduction %></p>
-      <span class="inner-hero__stroke" aria-hidden="true"></span>
     </div>
-    <div class="inner-hero__visual"><img src="<%= content.image %>" alt="<%= content.imageAlt %>" fetchpriority="high"></div>
+    <% if (content.image) { %>
+      <div class="inner-hero__visual photo-frame photo-frame--inner-hero">
+        <img src="<%= content.image %>" alt="<%= content.imageAlt %>" fetchpriority="high" loading="eager" decoding="async">
+      </div>
+    <% } %>
   </div>
 </section>

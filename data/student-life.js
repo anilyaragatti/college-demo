@@ -1,30 +1,28 @@
-const image = require('./page-images');
+ const image = require('./page-images');
 
 module.exports = {
   title: 'Student Life',
-  kicker: 'Beyond the classroom',
-  introduction: 'Explore service, sports and cultural activities at the college.',
-  image: image('student-life-hero', 'campus-illustration.svg'),
-  imageAlt: 'Students on campus',
-  activitiesTitle: 'Student activities',
-  sampleNote: 'Activity descriptions and event dates are samples for management review.',
+  kicker: 'Campus & community',
+  introduction: 'Participation, service, sports and cultural life at Shri Basaveshwar College.',
+  image: image('campus-life', 'campus-illustration.svg'),
+  imageAlt: 'Students participating in campus life',
+  sampleNote: 'Activities and event schedules below are samples pending management confirmation.',
+  activitiesTitle: 'Clubs & initiatives',
   activities: [
-    { name: 'NSS', text: 'The National Service Scheme provides opportunities to participate in community service and campus activities.' },
-    { name: 'Sports', text: 'Students can take part in physical activity and team sports through college programmes.' },
-    { name: 'Cultural Activities', text: 'Cultural activities offer space for music, literature, performance and creative expression.' }
+    { name: 'NSS & Civic Outreach', text: 'Community service, awareness drives and campus cleanliness programmes (sample).' },
+    { name: 'Sports & Athletics', text: 'Inter-collegiate preparation and daily physical activity on the trust grounds (sample).' },
+    { name: 'Cultural & Literary Forum', text: 'Debates, Kannada and English reading circles, and annual cultural events (sample).' }
   ],
-  eventsTitle: 'Sample events',
+  eventsTitle: 'Annual highlights',
   events: [
-    { date: '2027-07-15', displayDate: '15 July 2027', name: 'Student orientation', detail: 'Introduction to college activities and student services.' },
-    { date: '2027-08-12', displayDate: '12 August 2027', name: 'NSS service activity', detail: 'A proposed community service activity.' },
-    { date: '2027-09-18', displayDate: '18 September 2027', name: 'Sports meet', detail: 'A proposed campus sports programme.' },
-    { date: '2027-10-09', displayDate: '9 October 2027', name: 'Cultural programme', detail: 'A proposed programme of student performances.' }
+    { period: 'June – July', title: 'Orientation & Induction', text: 'Introduction to degree programmes, library rules and student support (sample).' },
+    { period: 'September – November', title: 'Service & Review Term', text: 'NSS camps, department seminars and mid-semester reviews (sample).' },
+    { period: 'January – March', title: 'Sports & Annual Day', text: 'Athletics meets, exhibitions and student recognition (sample).' }
   ],
-  photosTitle: 'Student life gallery',
+  galleryTitle: 'Moments from campus',
   photos: [
-    { caption: 'NSS activities', image: image('nss-activity', 'campus-illustration.svg'), alt: 'NSS activity illustration placeholder' },
-    { caption: 'Sports', image: image('student-sports', 'sports-placeholder.svg'), alt: 'Sports image placeholder' },
-    { caption: 'Cultural activities', image: image('cultural-activity', 'campus-illustration.svg'), alt: 'Cultural activity illustration placeholder' }
-  ],
-  galleryLink: 'View gallery'
+    { image: image('gallery-orientation', 'campus-illustration.svg'), alt: 'Student orientation placeholder', caption: 'Orientation session (sample)' },
+    { image: image('gallery-sports', 'sports-placeholder.svg'), alt: 'Sports grounds placeholder', caption: 'Sports grounds (sample)' },
+    { image: image('gallery-nss', 'campus-illustration.svg'), alt: 'NSS activity placeholder', caption: 'NSS outreach (sample)' }
+  ]
 };

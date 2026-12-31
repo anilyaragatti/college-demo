@@ -1,11 +1,18 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
   <%- include('partials/head', { title }) %>
   <body>
-    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
-    <%- include('partials/header', { pages: site.pages }) %>
-    <main id="main-content" tabindex="-1"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested could not be found.</p><p><a href="/">Return to Home</a></p></main>
-    <%- include('partials/footer', { pages: site.pages }) %>
+    <div class="page-shell" data-page-shell>
+      <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+      <%- include('partials/header', { pages: site.pages }) %>
+      <main id="main-content" tabindex="-1" class="placeholder-main">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p>The page you requested could not be found.</p>
+        <p><a class="button button--navy" href="/">Return to Home <span class="btn-arrow" aria-hidden="true">→</span></a></p>
+      </main>
+      <%- include('partials/footer', { pages: site.pages }) %>
+    </div>
     <script src="/js/site.js" defer></script>
   </body>
 </html>

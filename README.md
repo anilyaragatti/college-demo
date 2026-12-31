@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Open the URL printed in the terminal. The default port is 3000. If it is busy, the server tries the next available port within ten attempts. Use `npm start` for a normal run without file watching.
+Open http://localhost:3199. The server uses a single port and reports an error if it is busy. Use `npm start` for a normal run without file watching.
 
-To configure the port or banner, copy `.env.example` to `.env` if you do not already have one. Set `PORT=3000` and `SHOW_PREVIEW_BANNER=true` as needed. Restart the server after changing `.env`.
+To configure the banner, copy `.env.example` to `.env` if you do not already have one. Set `PORT=3199` and `SHOW_PREVIEW_BANNER=true` as needed. Restart the server after changing `.env`.
 
 ## Edit content
 

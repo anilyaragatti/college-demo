@@ -2,9 +2,9 @@
 
 Project: modern, editorial, professional light-mode website for Shri Basaveshwar Arts & Commerce Degree College, Kalloli.
 Stack: Node.js, Express, EJS, plain CSS, vanilla JS. No login, database, admin panel or contact form.
-Colors: deep navy #0f1c2e, soft purple #7c6cc4, warm off-white #f5f2ef.
-Fonts: Newsreader for headings, with one italic purple phrase; Poppins for body and buttons.
-Style: full-width photo hero with navy gradient on the left, large headline and two rounded buttons; floating rounded stats card overlapping the hero; curved image shapes, arrow circle buttons, soft shadows and generous spacing.
+Colors: academic navy #132238, warm stone #f5f2ec, crisp white #fcfbf8, antique brass #8f6b24, slate borders #d6d0c4.
+Fonts: Georgia for headings and Arial for body text and buttons, with system fallbacks.
+Style: heritage academic editorial design, rectangular photo frames, restrained 4–6px corners, fine rules and clear typography. Avoid gradients, glass effects, floating decoration and decorative kicker strokes.
 Motion: sticky header with progress line, scroll reveals, photo strip, accordions, gallery filters and lightbox, mobile drawer. Respect reduced motion.
 Pages: Home, About, Academics, Faculty, Admissions, Facilities, Student Life, Gallery, Contact.
 Home order: contact top bar, header, hero, stats card, about, courses (B.A., B.Com), Mathematics Museum, campus life, closing banner.

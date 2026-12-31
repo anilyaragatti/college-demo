@@ -1,35 +1,52 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
   <%- include('partials/head', { title, pageStyles: true }) %>
   <body>
-    <% const content = site.academics; %>
-    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
-    <%- include('partials/header', { pages: site.pages }) %>
-    <main id="main-content" tabindex="-1">
-      <%- include('partials/page-hero', { content }) %>
-      <section class="inner-section site-shell" aria-labelledby="programmes-title">
-        <h2 id="programmes-title"><%= content.programmesTitle %></h2>
-        <p class="section-note"><%= content.sampleNote %></p>
-        <div class="programme-grid">
-          <% content.programmes.forEach(programme => { %>
-            <article class="programme-card">
-              <p class="programme-card__code"><%= programme.name %></p><h3><%= programme.fullName %></h3>
-              <dl><dt><%= content.labels.duration %></dt><dd><%= programme.duration %></dd><dt><%= content.labels.eligibility %></dt><dd><%= programme.eligibility %></dd><dt><%= content.labels.subjects %></dt><dd><%= programme.subjects.join(', ') %></dd></dl>
-            </article>
-          <% }) %>
-        </div>
-      </section>
-      <section class="inner-section inner-section--tint" aria-labelledby="departments-title">
-        <div class="site-shell"><h2 id="departments-title"><%= content.departmentsTitle %></h2>
-          <ul class="values-list"><% content.departments.forEach(department => { %><li><%= department %></li><% }) %></ul>
-        </div>
-      </section>
-      <section class="inner-section site-shell" aria-labelledby="calendar-title">
-        <h2 id="calendar-title"><%= content.calendarTitle %></h2>
-        <div class="calendar-list"><% content.calendar.forEach(item => { %><article class="calendar-row"><h3><%= item.period %></h3><p><%= item.event %></p></article><% }) %></div>
-      </section>
-    </main>
-    <%- include('partials/footer', { pages: site.pages }) %>
-    <script src="/js/site.js" async></script>
+    <div class="page-shell" data-page-shell>
+      <% const content = site.academics; %>
+      <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+      <%- include('partials/header', { pages: site.pages }) %>
+      <main id="main-content" tabindex="-1">
+        <%- include('partials/page-hero', { content }) %>
+        <section class="inner-section site-shell" aria-labelledby="programmes-title" data-reveal-group>
+          <h2 id="programmes-title" data-reveal><%= content.programmesTitle %></h2>
+          <p class="section-note" data-reveal><%= content.sampleNote %></p>
+          <div class="programme-grid">
+            <% content.programmes.forEach(programme => { %>
+              <article class="programme-card" data-reveal>
+                <p class="programme-card__code"><%= programme.name %></p>
+                <h3><%= programme.fullName %></h3>
+                <dl>
+                  <dt><%= content.labels.duration %></dt><dd><%= programme.duration %></dd>
+                  <dt><%= content.labels.eligibility %></dt><dd><%= programme.eligibility %></dd>
+                  <dt><%= content.labels.subjects %></dt><dd><%= programme.subjects.join(', ') %></dd>
+                </dl>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+        <section class="inner-section inner-section--tint" aria-labelledby="departments-title" data-reveal-group>
+          <div class="site-shell">
+            <h2 id="departments-title" data-reveal><%= content.departmentsTitle %></h2>
+            <ul class="values-list" data-reveal>
+              <% content.departments.forEach(department => { %><li><%= department %></li><% }) %>
+            </ul>
+          </div>
+        </section>
+        <section class="inner-section site-shell" aria-labelledby="calendar-title" data-reveal-group>
+          <h2 id="calendar-title" data-reveal><%= content.calendarTitle %></h2>
+          <div class="calendar-list">
+            <% content.calendar.forEach(item => { %>
+              <article class="calendar-row" data-reveal>
+                <h3><%= item.period %></h3>
+                <p><%= item.event %></p>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+      </main>
+      <%- include('partials/footer', { pages: site.pages }) %>
+    </div>
+    <script src="/js/site.js" defer></script>
   </body>
 </html>

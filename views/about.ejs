@@ -1,41 +1,60 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
   <%- include('partials/head', { title, pageStyles: true }) %>
   <body>
-    <% const content = site.about; %>
-    <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
-    <%- include('partials/header', { pages: site.pages }) %>
-    <main id="main-content" tabindex="-1">
-      <%- include('partials/page-hero', { content }) %>
-      <section class="inner-section site-shell" aria-labelledby="timeline-title">
-        <h2 id="timeline-title"><%= content.timelineTitle %></h2>
-        <div class="story-timeline">
-          <% content.timeline.forEach(item => { %>
-            <article class="story-step"><span class="story-step__period"><%= item.period %></span><h3><%= item.title %></h3><p><%= item.text %></p></article>
-          <% }) %>
-        </div>
-      </section>
-      <section class="inner-section inner-section--tint" aria-labelledby="leadership-title">
-        <div class="site-shell">
-          <h2 id="leadership-title"><%= content.leadershipTitle %></h2>
-          <p class="section-note"><%= content.messageNote %></p>
-          <div class="leadership-grid">
-            <% content.leaders.forEach(leader => { %>
-              <article class="leader-card">
-                <span class="leader-card__symbol" aria-hidden="true">✦</span>
-                <p class="section-kicker"><%= leader.role %></p><h3><%= leader.name %></h3><p><%= leader.message %></p>
+    <div class="page-shell" data-page-shell>
+      <% const content = site.about; %>
+      <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
+      <%- include('partials/header', { pages: site.pages }) %>
+      <main id="main-content" tabindex="-1">
+        <%- include('partials/page-hero', { content }) %>
+        <section class="inner-section site-shell" aria-labelledby="timeline-title" data-reveal-group>
+          <h2 id="timeline-title" data-reveal><%= content.timelineTitle %></h2>
+          <div class="story-timeline">
+            <% content.timeline.forEach(item => { %>
+              <article class="story-step" data-reveal>
+                <span class="story-step__period"><%= item.period %></span>
+                <h3><%= item.title %></h3>
+                <p><%= item.text %></p>
               </article>
             <% }) %>
           </div>
-          <article class="committee-panel"><div><p class="section-kicker"><%= content.secretaryRole %></p><h3><%= site.secretary %></h3></div><div><h3><%= content.committeeTitle %></h3><p><%= content.committeeText %></p></div></article>
-        </div>
-      </section>
-      <section class="inner-section site-shell" aria-labelledby="values-title">
-        <h2 id="values-title"><%= content.valuesTitle %></h2><p class="section-note"><%= content.valuesIntro %></p>
-        <ul class="values-list"><% content.values.forEach(value => { %><li><%= value %></li><% }) %></ul>
-      </section>
-    </main>
-    <%- include('partials/footer', { pages: site.pages }) %>
-    <script src="/js/site.js" async></script>
+        </section>
+        <section class="inner-section inner-section--tint" aria-labelledby="leadership-title" data-reveal-group>
+          <div class="site-shell">
+            <h2 id="leadership-title" data-reveal><%= content.leadershipTitle %></h2>
+            <p class="section-note" data-reveal><%= content.messageNote %></p>
+            <div class="leadership-grid">
+              <% content.leaders.forEach(leader => { %>
+                <article class="leader-card" data-reveal>
+                  <p class="section-kicker"><%= leader.role %></p>
+                  <h3><%= leader.name %></h3>
+                  <p><%= leader.message %></p>
+                </article>
+              <% }) %>
+            </div>
+            <article class="committee-panel" data-reveal>
+              <div>
+                <p class="section-kicker"><%= content.secretaryRole %></p>
+                <h3><%= site.secretary %></h3>
+              </div>
+              <div>
+                <h3><%= content.committeeTitle %></h3>
+                <p><%= content.committeeText %></p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="inner-section site-shell" aria-labelledby="values-title" data-reveal-group>
+          <h2 id="values-title" data-reveal><%= content.valuesTitle %></h2>
+          <p class="section-note" data-reveal><%= content.valuesIntro %></p>
+          <ul class="values-list" data-reveal>
+            <% content.values.forEach(value => { %><li><%= value %></li><% }) %>
+          </ul>
+        </section>
+      </main>
+      <%- include('partials/footer', { pages: site.pages }) %>
+    </div>
+    <script src="/js/site.js" defer></script>
   </body>
 </html>

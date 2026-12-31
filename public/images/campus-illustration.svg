@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" role="img" aria-labelledby="t d">
   <title id="t">Campus life illustration placeholder</title><desc id="d">A small group of students talking beneath a tree, drawn as an original illustration.</desc>
-  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#c8d0df"/><stop offset="1" stop-color="#eee2d4"/></linearGradient></defs>
-  <rect width="1100" height="600" fill="url(#s)"/><path d="M0 385c202-62 374-22 536 20s365 34 564-42v237H0Z" fill="#91a083"/>
+
+  <rect width="1100" height="600" fill="#e3d9ca"/><path d="M0 385c202-62 374-22 536 20s365 34 564-42v237H0Z" fill="#91a083"/>
   <path d="M0 476c230-44 340-27 526 9s405 40 574-10v125H0Z" fill="#819176"/>
   <path d="M820 0h35v278h-35z" fill="#685b51"/><g fill="#536e5b"><circle cx="835" cy="121" r="133"/><circle cx="933" cy="162" r="100"/><circle cx="752" cy="174" r="91"/></g>
-  <g stroke="#0f1c2e" stroke-width="8" stroke-linecap="round"><path d="M292 379v98m0-73-39 50m39-50 40 50M486 360v119m0-84-42 52m42-52 40 50M686 376v103m0-72-40 47m40-47 38 48"/></g>
-  <g><circle cx="292" cy="350" r="31" fill="#a66c50"/><path d="M261 344c1-49 61-49 63 0" fill="#24364a"/><path d="M253 401q39-31 77 0l31 86h-143z" fill="#7c6cc4"/>
+  <g stroke="#132238" stroke-width="8" stroke-linecap="round"><path d="M292 379v98m0-73-39 50m39-50 40 50M486 360v119m0-84-42 52m42-52 40 50M686 376v103m0-72-40 47m40-47 38 48"/></g>
+  <g><circle cx="292" cy="350" r="31" fill="#a66c50"/><path d="M261 344c1-49 61-49 63 0" fill="#24364a"/><path d="M253 401q39-31 77 0l31 86h-143z" fill="#8f6b24"/>
     <circle cx="486" cy="328" r="31" fill="#d0936c"/><path d="M455 325q4-47 62-34l4 31" fill="#182536"/><path d="M445 384q42-32 82 0l29 103H416z" fill="#d0a15f"/>
     <circle cx="686" cy="349" r="31" fill="#8b563f"/><path d="M655 345q5-45 62-32v30" fill="#283547"/><path d="M645 400q42-34 82 0l29 87H615z" fill="#eef0e9"/></g>
   <path d="M105 491h890" stroke="#f4efe7" stroke-width="5" opacity=".55"/>

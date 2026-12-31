@@ -2,18 +2,43 @@
 <div class="contact-bar" id="top">
   <div class="site-shell contact-bar__inner">
     <span>Kalloli <span aria-hidden="true">·</span> Belagavi, Karnataka</span>
-    <div class="contact-bar__details"><a href="tel:<%= site.phone %>">Call <%= site.phone %></a><a href="mailto:<%= site.email %>"><%= site.email %></a></div>
+    <div class="contact-bar__details">
+      <a href="tel:<%= site.phone %>">Call <%= site.phone %></a>
+      <a href="mailto:<%= site.email %>"><%= site.email %></a>
+    </div>
   </div>
 </div>
-<header class="site-header">
+<header class="site-header light-navigation" data-header>
   <div class="site-shell site-header__inner">
-    <a class="brand" href="/" aria-label="<%= site.name %> home"><span class="brand__mark" aria-hidden="true">SB</span><span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Open menu</span></button>
+    <a class="brand" href="/" aria-label="<%= site.name %> home">
+      <span class="brand__mark" aria-hidden="true">SB</span>
+      <span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span>
+    </a>
     <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
-      <a href="/" <%- title === 'Home' ? 'aria-current="page"' : '' %>>Home</a>
-      <% pages.forEach(item => { if (item.path !== '/') { %><a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a><% } }) %>
+      <% const primaryPaths = ['/', '/about', '/academics', '/admissions', '/faculty', '/contact']; %>
+      <% const morePaths = ['/facilities', '/student-life', '/gallery']; %>
+      <% const primaryItems = primaryPaths.map(path => pages.find(p => p.path === path)).filter(Boolean); %>
+      <% const moreItems = pages.filter(p => morePaths.includes(p.path)); %>
+      <% const isMoreActive = moreItems.some(p => p.title === title); %>
+      <% primaryItems.forEach(item => { %>
+        <a href="<%= item.path %>" <%- (item.path === '/' ? title === 'Home' : title === item.title) ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
+      <% }) %>
+      <div class="nav-more" data-more-menu>
+        <button type="button" class="nav-more__trigger" aria-expanded="false" aria-controls="more-navigation-menu" <%- isMoreActive ? 'data-active="true"' : '' %>>
+          More <span class="nav-more__chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-more__panel" id="more-navigation-menu">
+          <% moreItems.forEach(item => { %>
+            <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
+          <% }) %>
+        </div>
+      </div>
     </nav>
-    <a class="header-apply" href="/admissions">Apply Now <span aria-hidden="true">→</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      <span class="sr-only">Open menu</span>
+    </button>
   </div>
   <div class="header-progress" aria-hidden="true"><span></span></div>
 </header>
+<div class="drawer-backdrop light-drawer-backdrop" data-drawer-backdrop hidden></div>

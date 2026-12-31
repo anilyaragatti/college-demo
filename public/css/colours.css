@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light;
+  --navy-base: #132238;
+  --navy-hover: #253951;
+  --gold: #D4A95A;
+  --gold-hover: #E2BC75;
+  --gold-detail: #8F6B24;
+  --gold-ink: #765316;
+  --gold-button-text: #14213A;
+  --light-page: #F5F2EC;
+  --light-surface: #FCFBF8;
+  --light-tint: #EAE5DB;
+  --light-text: #202A38;
+  --light-muted: #515968;
+  --light-border: #D6D0C4;
+  --light-control-border: #71746F;
+  --dark-page: #121417;
+  --dark-muted: #A9A7A0;
+  --backdrop: color-mix(in srgb, var(--dark-page) 76%, transparent);
+
+  --page: var(--light-page);
+  --surface: var(--light-surface);
+  --tint: var(--light-tint);
+  --header-surface: var(--light-surface);
+  --dark-region: var(--navy-base);
+  --footer-surface: var(--navy-base);
+  --text: var(--light-text);
+  --heading: var(--navy-base);
+  --secondary: var(--light-muted);
+  --border: var(--light-border);
+  --control-border: var(--light-control-border);
+  --link: var(--gold-ink);
+  --accent: var(--gold-detail);
+  --focus: var(--gold-ink);
+  --on-dark: var(--light-surface);
+  --on-dark-border: var(--dark-muted);
+  --primary-bg: var(--navy-base);
+  --primary-text: var(--light-surface);
+  --primary-hover: var(--navy-hover);
+  --inverse-bg: var(--gold);
+  --inverse-text: var(--gold-button-text);
+  --inverse-hover: var(--gold-hover);
+  --banner-shade: color-mix(in srgb, var(--navy-base) 76%, transparent);
+
+  /* Compatibility names used by the page layout styles. */
+  --navy: var(--heading);
+  --paper: var(--page);
+  --white: var(--surface);
+  --ink: var(--text);
+  --muted: var(--secondary);
+  --line: var(--border);
+  --brass: var(--link);
+  --purple: var(--link);
+  --purple-hover: var(--primary-hover);
+}
+html, body, .page-shell { background-color: var(--page); color: var(--text); }
+h1, h2, h3, h4 { color: var(--heading); }
+.site-header, .site-header.is-shrunk, .preview-banner { background-color: var(--header-surface); border-color: var(--border); }
+.contact-bar { background-color: var(--dark-region); color: var(--on-dark); }
+.contact-bar a, .contact-bar__inner { color: var(--on-dark); }
+.brand, .brand__name, .brand__mark { color: var(--heading); }
+.brand__mark { border-color: var(--accent); }
+.brand__name small { color: var(--secondary); }
+.primary-nav, .nav-more__panel, .site-drawer { background-color: var(--surface); }
+.primary-nav > a, .nav-more__trigger, .nav-more__panel a, .desktop-nav a { color: var(--heading); }
+.primary-nav > a:hover, .primary-nav > a:focus-visible, .primary-nav > a[aria-current="page"],
+.nav-more__trigger:hover, .nav-more__trigger:focus-visible, .nav-more__trigger[data-active="true"],
+.nav-more__panel a:hover, .nav-more__panel a:focus-visible, .nav-more__panel a[aria-current="page"],
+.desktop-nav a:hover, .desktop-nav a[aria-current="page"], .site-drawer__links a { color: var(--link); }
+.section-kicker, .inner-section .section-kicker, .text-link, .contact-details a { color: var(--link); }
+.inner-section p { color: var(--text); }
+.inner-hero__copy > p:not(.section-kicker), .section-note, .programme-card dd, .faculty-card dd,
+.admission-detail__body, .contact-details dd, .life-photo-grid figcaption, .course-card__info small,
+.stat__label, .contact-map p { color: var(--secondary); }
+.museum-section, .inner-section--tint { background-color: var(--tint); }
+.home-hero, .campus-section, .closing-banner { background-color: var(--dark-region); color: var(--on-dark); }
+.home-hero__shade, .closing-banner__shade { background: var(--banner-shade); }
+.home-hero h1, .home-hero h1 em, .home-hero__intro, .home-hero .eyebrow,
+.campus-section__copy h2, .campus-section .section-kicker,
+.closing-banner h2, .closing-banner .section-kicker { color: var(--on-dark); }
+.site-footer { background-color: var(--footer-surface); color: var(--on-dark); }
+.site-footer h2, .site-footer .brand, .site-footer .brand__name, .site-footer .brand__name small,
+.site-footer .brand__mark, .site-footer__bottom { color: var(--on-dark); }
+.site-footer a { color: var(--gold); }
+.site-footer .brand, .site-footer .brand:hover { color: var(--on-dark); }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--on-dark); text-decoration: underline; }
+.gallery-lightbox { background: var(--dark-region); color: var(--on-dark); }
+.skip-link { background: var(--primary-bg); color: var(--primary-text); }
+
+.button--navy, .button--purple, .header-apply, .site-drawer__apply,
+.faculty-filters button[aria-pressed="true"], .gallery-filters button[aria-pressed="true"] {
+  background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg);
+}
+.button--navy:hover, .button--purple:hover, .header-apply:hover, .site-drawer__apply:hover,
+.faculty-filters button[aria-pressed="true"]:hover, .gallery-filters button[aria-pressed="true"]:hover {
+  background: var(--primary-hover); color: var(--primary-text); border-color: var(--primary-hover);
+}
+.home-hero .button:not(.button--outline-light), .closing-banner .button:not(.button--outline-light),
+.campus-section .button:not(.button--outline-light) {
+  background: var(--inverse-bg); color: var(--inverse-text); border-color: var(--inverse-bg);
+}
+.home-hero .button:not(.button--outline-light):hover, .closing-banner .button:not(.button--outline-light):hover,
+.campus-section .button:not(.button--outline-light):hover {
+  background: var(--inverse-hover); color: var(--inverse-text); border-color: var(--inverse-hover);
+}
+.button--outline-light, .gallery-lightbox button {
+  background: transparent; color: var(--on-dark); border: 1px solid var(--on-dark-border);
+}
+.button--outline-light:hover, .gallery-lightbox button:hover {
+  background: var(--inverse-bg); color: var(--inverse-text); border-color: var(--inverse-bg);
+}
+.menu-toggle, .faculty-filters button:not([aria-pressed="true"]),
+.gallery-filters button:not([aria-pressed="true"]), .photo-strip-toggle, .circle-link {
+  background-color: var(--surface); color: var(--heading); border-color: var(--control-border);
+}
+.menu-toggle:hover, .faculty-filters button:not([aria-pressed="true"]):hover,
+.gallery-filters button:not([aria-pressed="true"]):hover, .photo-strip-toggle:hover, .circle-link:hover {
+  background-color: var(--tint); color: var(--heading); border-color: var(--control-border);
+}
+.circle-link, .admission-detail__icon { border-color: var(--control-border); }
+.nav-more__panel, .site-drawer, .course-card, .faculty-card, .admission-detail,
+.gallery-tile, .contact-details, .contact-map__frame { border-color: var(--control-border); }
+.admission-detail__icon::before, .admission-detail__icon::after { background: var(--link); }
+.site-drawer__links a:hover, .site-drawer__links a[aria-current="page"] { color: var(--link); background: var(--page); }
+:focus-visible, .site-header a:focus-visible { outline-color: var(--focus); }
+:is(.site-footer, .contact-bar, .home-hero, .campus-section, .closing-banner, .gallery-lightbox) :focus-visible {
+  outline-color: var(--gold);
+}
