@@ -15,7 +15,7 @@
             <% content.spaces.forEach(space => { %>
               <article class="facility-card" data-reveal>
                 <figure class="photo-frame photo-frame--facility">
-                  <img src="<%= space.image %>" alt="<%= space.alt %>" loading="lazy" decoding="async">
+                  <img src="<%= space.image %>" alt="<%= site.photos.descriptions[space.image] || space.alt %>" loading="lazy" decoding="async">
                 </figure>
                 <div class="facility-card__copy">
                   <h3><%= space.name %></h3>
@@ -28,7 +28,7 @@
         <section class="inner-section inner-section--tint" aria-labelledby="museum-title" data-reveal-group>
           <div class="site-shell facility-feature" data-reveal>
             <div class="facility-feature__image photo-frame photo-frame--museum">
-              <img src="<%= content.museum.image %>" alt="<%= content.museum.alt %>" loading="lazy" decoding="async">
+              <img src="<%= content.museum.image %>" alt="<%= site.photos.descriptions[content.museum.image] || content.museum.alt %>" loading="lazy" decoding="async">
             </div>
             <div>
               <p class="section-kicker"><%= content.museum.kicker %></p>

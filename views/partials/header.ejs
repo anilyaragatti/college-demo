@@ -4,36 +4,41 @@
     <span>Kalloli <span aria-hidden="true">·</span> Belagavi, Karnataka</span>
     <div class="contact-bar__details">
       <a href="tel:<%= site.phone %>">Call <%= site.phone %></a>
-      <a href="mailto:<%= site.email %>"><%= site.email %></a>
+      <a href="/gallery">Gallery</a>
+      <a href="/contact">Contact</a>
     </div>
   </div>
 </div>
-<header class="site-header light-navigation" data-header>
+<header class="site-header" data-header>
   <div class="site-shell site-header__inner">
     <a class="brand" href="/" aria-label="<%= site.name %> home">
       <span class="brand__mark" aria-hidden="true">SB</span>
       <span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span>
     </a>
     <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
-      <% const primaryPaths = ['/', '/about', '/academics', '/admissions', '/faculty', '/contact']; %>
-      <% const morePaths = ['/facilities', '/student-life', '/gallery']; %>
-      <% const primaryItems = primaryPaths.map(path => pages.find(p => p.path === path)).filter(Boolean); %>
-      <% const moreItems = pages.filter(p => morePaths.includes(p.path)); %>
-      <% const isMoreActive = moreItems.some(p => p.title === title); %>
-      <% primaryItems.forEach(item => { %>
-        <a href="<%= item.path %>" <%- (item.path === '/' ? title === 'Home' : title === item.title) ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
+      <% const direct = ['/', '/about', '/academics', '/admissions', '/contact']; %>
+      <% const groups = [
+        { label: 'College', paths: ['/faculty', '/facilities'] },
+        { label: 'Campus', paths: ['/student-life', '/gallery'] }
+      ]; %>
+      <% direct.forEach(path => { const item = pages.find(page => page.path === path); if (!item) return; %>
+        <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
       <% }) %>
-      <div class="nav-more" data-more-menu>
-        <button type="button" class="nav-more__trigger" aria-expanded="false" aria-controls="more-navigation-menu" <%- isMoreActive ? 'data-active="true"' : '' %>>
-          More <span class="nav-more__chevron" aria-hidden="true">▾</span>
-        </button>
-        <div class="nav-more__panel" id="more-navigation-menu">
-          <% moreItems.forEach(item => { %>
-            <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
-          <% }) %>
+      <% groups.forEach((group, index) => { %>
+        <div class="nav-more" data-more-menu>
+          <button type="button" class="nav-more__trigger" aria-expanded="false" aria-controls="navigation-group-<%= index %>">
+            <%= group.label %> <span class="nav-more__chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-more__panel" id="navigation-group-<%= index %>">
+            <% group.paths.forEach(path => { const item = pages.find(page => page.path === path); if (!item) return; %>
+              <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
+            <% }) %>
+          </div>
         </div>
-      </div>
+      <% }) %>
+      <a class="nav-mobile-apply" href="/admissions">Apply Now</a>
     </nav>
+    <a class="header-apply" href="/admissions">Apply Now</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
       <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
       <span class="sr-only">Open menu</span>
@@ -41,4 +46,4 @@
   </div>
   <div class="header-progress" aria-hidden="true"><span></span></div>
 </header>
-<div class="drawer-backdrop light-drawer-backdrop" data-drawer-backdrop hidden></div>
+<div class="drawer-backdrop" data-drawer-backdrop hidden></div>

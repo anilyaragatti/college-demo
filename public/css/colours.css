@@ -1,21 +1,21 @@
 :root {
   color-scheme: light;
-  --navy-base: #132238;
-  --navy-hover: #253951;
-  --gold: #D4A95A;
-  --gold-hover: #E2BC75;
-  --gold-detail: #8F6B24;
-  --gold-ink: #765316;
-  --gold-button-text: #14213A;
-  --light-page: #F5F2EC;
-  --light-surface: #FCFBF8;
-  --light-tint: #EAE5DB;
+  --navy-base: #1E3A6E;
+  --navy-hover: #172E59;
+  --gold: #F2B544;
+  --gold-hover: #F8C969;
+  --gold-detail: #A46A0C;
+  --gold-ink: #80520A;
+  --gold-button-text: #0E1A33;
+  --light-page: #FFFFFF;
+  --light-surface: #FFFFFF;
+  --light-tint: #F1F4F9;
   --light-text: #202A38;
-  --light-muted: #515968;
-  --light-border: #D6D0C4;
-  --light-control-border: #71746F;
-  --dark-page: #121417;
-  --dark-muted: #A9A7A0;
+  --light-muted: #48556A;
+  --light-border: #D4DCE8;
+  --light-control-border: #69788E;
+  --dark-page: #0E1A33;
+  --dark-muted: #A8B8D0;
   --backdrop: color-mix(in srgb, var(--dark-page) 76%, transparent);
 
   --page: var(--light-page);
@@ -23,7 +23,7 @@
   --tint: var(--light-tint);
   --header-surface: var(--light-surface);
   --dark-region: var(--navy-base);
-  --footer-surface: var(--navy-base);
+  --footer-surface: #0E1A33;
   --text: var(--light-text);
   --heading: var(--navy-base);
   --secondary: var(--light-muted);

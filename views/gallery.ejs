@@ -20,7 +20,7 @@
             <% content.photos.forEach((photo, index) => { %>
               <figure class="gallery-tile" data-category="<%= photo.category %>" data-reveal>
                 <a class="gallery-tile__link photo-frame" href="<%= photo.image %>" data-gallery-open="<%= index %>" aria-label="<%= content.labels.open %>: <%= photo.caption %>">
-                  <img src="<%= photo.image %>" alt="<%= photo.alt %>" loading="lazy" decoding="async">
+                  <img src="<%= photo.image %>" alt="<%= site.photos.descriptions[photo.image] || photo.alt %>" loading="lazy" decoding="async">
                 </a>
                 <figcaption><%= photo.caption %></figcaption>
               </figure>

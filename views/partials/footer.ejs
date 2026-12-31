@@ -8,7 +8,7 @@
       <p>Part of <%= site.institution %>.</p>
     </div>
     <div>
-      <h2>Explore</h2>
+      <h2>Quick links</h2>
       <ul class="footer-links">
         <% pages.forEach(item => { %>
           <li><a href="<%= item.path %>"><%= item.navLabel %></a></li>
@@ -16,7 +16,15 @@
       </ul>
     </div>
     <div>
-      <h2>Visit</h2>
+      <h2>Courses</h2>
+      <ul class="footer-links footer-links--single">
+        <% site.home.courses.forEach(course => { %>
+          <li><a href="/academics"><%= course.name %> · <%= course.fullName %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
       <address><%= site.address %></address>
       <p>
         <a href="tel:<%= site.phone %>"><%= site.phone %></a><br>

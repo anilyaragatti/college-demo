@@ -1,18 +1,9 @@
-const fs = require('fs');
-const path = require('path');
-
-// Prefer supplied photos when they are added to public/images.
-function image(name, fallback) {
-  const directory = path.join(__dirname, '..', 'public', 'images');
-  const file = [`${name}.webp`, `${name}.jpg`, `${name}.jpeg`, `${name}.png`]
-    .find(candidate => fs.existsSync(path.join(directory, candidate)));
-  return `/images/${file || fallback}`;
-}
+const image = require('./page-images');
 
 module.exports = {
   welcome: 'Welcome to Shri Basaveshwar College',
-  headline: ['Education that', 'builds a', 'Better Tomorrow'],
-  intro: 'Empowering minds, nurturing values and inspiring future generations since 1988.',
+  headline: 'Shri Basaveshwar College',
+  intro: 'Arts and Commerce degree education in Kalloli, Belagavi.',
   aboutTitle: 'A legacy of knowledge & values',
   aboutCopy: 'Founded in 1988, Shri Basaveshwar Shikshan Samsthe, Kalloli, continues its work in education and service.',
   coursesIntro: 'Undergraduate programmes in Arts and Commerce.',
@@ -26,14 +17,14 @@ module.exports = {
     { figure: '7', label: 'Institutions' },
     { figure: '1999', label: 'Batch donated our museum' }
   ],
-  campusTitle: 'Learn. Participate. Grow.',
+  campusTitle: 'Campus Life',
   stripLabels: { pause: 'Pause photo strip', play: 'Play photo strip' },
   strip: [
-    { image: image('about', 'hero-illustration.svg'), alt: 'College campus' },
-    { image: image('museum', 'museum-illustration.svg'), alt: 'Mathematics Museum' },
-    { image: image('campus-life', 'campus-illustration.svg'), alt: 'Students on campus' }
+    { image: image('gallery-orientation', 'campus-illustration.svg'), alt: 'Auditorium illustration' },
+    { image: image('gallery-poster', 'campus-illustration.svg'), alt: 'Poster presentations' },
+    { image: image('gallery-cultural', 'campus-illustration.svg'), alt: 'Cultural performance' }
   ],
-  closingTitle: 'Starts here.',
+  closingTitle: 'Admissions',
   images: {
     hero: image('hero', 'hero-illustration.svg'),
     about: image('about', 'hero-illustration.svg'),

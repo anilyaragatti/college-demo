@@ -4,10 +4,11 @@
       <p class="section-kicker"><%= content.kicker %></p>
       <h1 id="inner-title"><%= content.title %></h1>
       <p><%= content.introduction %></p>
+      <% if (site.photos.descriptions[content.image]) { %><p class="photo-credit"><%= site.photos.note %></p><% } %>
     </div>
     <% if (content.image) { %>
       <div class="inner-hero__visual photo-frame photo-frame--inner-hero">
-        <img src="<%= content.image %>" alt="<%= content.imageAlt %>" fetchpriority="high" loading="eager" decoding="async">
+        <img src="<%= content.image %>" alt="<%= site.photos.descriptions[content.image] || content.imageAlt %>" fetchpriority="high" loading="eager" decoding="async">
       </div>
     <% } %>
   </div>

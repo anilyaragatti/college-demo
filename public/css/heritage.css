@@ -3,7 +3,7 @@
   --ease: cubic-bezier(.22, .61, .36, 1);
   --header-h: 76px;
 }
-body { background: var(--paper); color: var(--ink); font-size: 15px; }
+body { background: var(--paper); color: var(--ink); }
 .page-shell { transform: none; transition: none; will-change: auto; }
 body.drawer-open .page-shell { transform: none; }
 .page-shell > main, .page-shell > .site-footer {

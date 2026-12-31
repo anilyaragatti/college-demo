@@ -4,9 +4,10 @@ The following homepage labels and copy are illustrative and need management veri
 
 - Contact email: `example@example.com`.
 - Course labels and full names: `B.A. — Bachelor of Arts` and `B.Com — Bachelor of Commerce`.
-- Hero copy: “Education that builds a Better Tomorrow” and “Empowering minds, nurturing values and inspiring future generations since 1988.”
+- Home banner and introductory copy should be approved by the college.
 - The generic campus life teaser and closing banner copy.
 - The original SVGs in `public/images` are illustrative placeholders, not photographs of the college, its students or facilities.
+- The supplied photographs in `public/images` are illustrative. Confirm their usage rights and replace them with approved college photographs before publishing. Their placements and descriptions are in `data/photos.js`. Two visibly watermarked images were excluded.
 
 ## About
 
@@ -46,7 +47,7 @@ The following homepage labels and copy are illustrative and need management veri
 
 ## Gallery
 
-- Gallery images are illustrations and captions are examples until approved photographs are supplied.
+- Gallery photographs, illustrations and captions are examples until approved college photographs are supplied.
 - Use `gallery-hero`, `gallery-campus`, `gallery-library`, `gallery-museum`, `gallery-orientation`, `gallery-sports`, `gallery-nss` and `gallery-cultural` in `public/images`.
 
 ## Contact

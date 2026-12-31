@@ -1,0 +1,85 @@
+/* Consistent spacing and media treatment across the college site. */
+:root {
+  --section-space: 80px;
+  --media-radius: 5px;
+  --media-ratio: 16 / 9;
+}
+main p:not(.section-kicker):not(.photo-credit):not(.home-hero__credit),
+.inner-section li, .inner-section dd {
+  font-size: max(16px, 1em);
+  line-height: 1.7;
+}
+.site-shell { width: min(calc(100% - 64px), var(--shell)); }
+.section-space, .inner-section, .stats-shell { padding-block: var(--section-space); }
+.home-photo-strip { padding-block: var(--section-space); }
+.home-hero {
+  min-height: clamp(360px, 42vw, 570px);
+  display: grid; align-items: center; overflow: hidden;
+}
+.home-hero__image { position: absolute; inset: 0; }
+.home-hero__image img, .closing-banner > img { width: 100%; height: 100%; object-fit: cover; }
+.home-hero__image img { object-position: center 48%; }
+.home-hero__shade {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--navy-base) 94%, transparent), color-mix(in srgb, var(--navy-base) 72%, transparent) 45%, color-mix(in srgb, var(--navy-base) 20%, transparent));
+}
+.home-hero__content { width: min(calc(100% - 64px), var(--shell)); padding-block: 48px; }
+.home-hero h1 { max-width: 700px; font-size: clamp(40px, 5vw, 68px); margin-bottom: 12px; }
+.home-hero__intro { font-size: 17px; margin-bottom: 6px; }
+.home-hero__credit { color: var(--on-dark); font-size: 12px; margin-bottom: 22px; }
+.primary-nav > a, .nav-more__trigger { font-size: 14px; }
+.photo-credit { font-size: 12px !important; margin-top: 10px !important; }
+.home-about__inner {
+  display: grid; grid-template-columns: 1.1fr .9fr;
+  align-items: center; gap: clamp(28px, 5vw, 72px);
+}
+.intro-section { display: block; }
+.home-courses { border-top: 1px solid var(--line); }
+.courses-section__heading { align-items: end; }
+.photo-frame, .intro-section__visual, .course-card, .inner-hero__visual.photo-frame--inner-hero,
+.contact-map__frame, .gallery-tile, .principal-panel__visual {
+  border-radius: var(--media-radius);
+}
+.photo-frame--landscape, .photo-frame--feature, .photo-frame--campus, .photo-frame--card,
+.photo-frame--facility, .photo-frame--life, .photo-frame--museum, .photo-frame--strip,
+.inner-hero__visual.photo-frame--inner-hero { aspect-ratio: var(--media-ratio); }
+.photo-frame--strip { width: clamp(240px, 32vw, 420px); }
+.home-gallery-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.campus-section {
+  width: 100%; margin-inline: auto; gap: clamp(24px, 4vw, 64px);
+  padding: var(--section-space) max(32px, calc((100vw - var(--shell)) / 2));
+  background: var(--dark-region); color: var(--on-dark);
+}
+.campus-section__copy { padding: 0; }
+.campus-section__copy h2, .campus-section .section-kicker { color: var(--on-dark); }
+.campus-section .button--outline-light { color: var(--on-dark); border-color: var(--on-dark-border); }
+.campus-section .button--outline-light:hover { color: var(--inverse-text); background: var(--inverse-bg); }
+.site-footer__main { grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 28px; }
+.footer-links--single { grid-template-columns: 1fr; }
+.nav-more__panel:not([hidden]) { animation: panel-enter 220ms var(--ease); }
+.js-reveal-ready [data-reveal] { transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+.course-card img, .gallery-tile__link img { transition: transform 250ms var(--ease); }
+@media (hover: hover) {
+  .course-card:hover img, .gallery-tile__link:hover img { transform: scale(1.025); }
+  .button:hover { filter: brightness(.96); }
+}
+@media (max-width: 900px) {
+  .site-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  :root { --section-space: 48px; }
+  .site-shell, .home-hero__content { width: calc(100% - 32px); }
+  .campus-section { padding-inline: 16px; }
+  .home-hero { min-height: 340px; }
+  .home-hero__shade { background: color-mix(in srgb, var(--navy-base) 80%, transparent); }
+  .home-hero__content { padding-block: 32px; }
+  .home-hero h1 { font-size: clamp(36px, 9vw, 48px); }
+  .home-about__inner, .site-footer__main { grid-template-columns: 1fr; }
+  .home-about__inner { gap: 20px; }
+  .campus-section { grid-template-columns: 1fr; gap: 20px; }
+  .courses-section__heading, .home-gallery-heading { align-items: flex-start; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js-reveal-ready [data-reveal] { opacity: 1; transform: none; }
+}
+

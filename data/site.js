@@ -10,6 +10,7 @@ module.exports = {
   phone: '8660109848',
   email: 'example@example.com',
   museumNote: 'Mathematics Museum donated by the 1999 batch alumni.',
+  photos: require('./photos'),
   pages: require('./pages'),
   home: require('./home'),
   about: require('./about'),

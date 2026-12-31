@@ -3,29 +3,30 @@
   const toggle = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('.primary-nav');
   const backdrop = document.querySelector('[data-drawer-backdrop]');
-  const moreWrap = header?.querySelector('[data-more-menu]');
-  const moreTrigger = moreWrap?.querySelector('.nav-more__trigger');
-  const morePanel = moreWrap?.querySelector('.nav-more__panel');
+  const groups = [...(header?.querySelectorAll('[data-more-menu]') || [])];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileMq = window.matchMedia('(max-width: 767px)');
   const compactMq = window.matchMedia('(max-width: 1050px)');
 
-  if (header && toggle && nav && moreTrigger && morePanel) {
-    morePanel.hidden = true;
+  const closeGroups = (except = null) => groups.forEach(group => {
+    if (group === except) return;
+    group.querySelector('.nav-more__trigger').setAttribute('aria-expanded', 'false');
+    group.querySelector('.nav-more__panel').hidden = true;
+  });
+  if (header && toggle && nav) {
     document.documentElement.classList.add('nav-ready');
+    closeGroups();
+    groups.forEach(group => {
+      const trigger = group.querySelector('.nav-more__trigger');
+      const panel = group.querySelector('.nav-more__panel');
+      trigger.addEventListener('click', () => {
+        const open = trigger.getAttribute('aria-expanded') !== 'true';
+        closeGroups(group);
+        trigger.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+      });
+    });
   }
-  const setMoreOpen = open => {
-    if (!moreTrigger || !morePanel) return;
-    moreTrigger.setAttribute('aria-expanded', String(open));
-    morePanel.hidden = !open;
-  };
-  moreTrigger?.addEventListener('click', event => {
-    event.stopPropagation();
-    setMoreOpen(moreTrigger.getAttribute('aria-expanded') !== 'true');
-  });
-  morePanel?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { setMoreOpen(false); moreTrigger.focus(); }
-  });
 
   if (toggle && header && nav) {
     const closeDrawer = (restoreFocus = false) => {
@@ -34,7 +35,7 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.querySelector('.sr-only').textContent = 'Open menu';
       if (backdrop) backdrop.hidden = true;
-      setMoreOpen(false);
+      closeGroups();
       if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener('click', () => {
@@ -54,12 +55,14 @@
     mobileMq.addEventListener('change', () => closeDrawer(false));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (header.classList.contains('is-menu-open')) closeDrawer(true);
-      else if (moreTrigger?.getAttribute('aria-expanded') === 'true') { setMoreOpen(false); moreTrigger.focus(); }
+      const openGroup = groups.find(group => group.querySelector('.nav-more__trigger').getAttribute('aria-expanded') === 'true');
+      if (openGroup) { closeGroups(); openGroup.querySelector('.nav-more__trigger').focus(); }
+      else if (header.classList.contains('is-menu-open')) closeDrawer(true);
     });
     document.addEventListener('click', event => {
+      if (!event.target.closest('[data-more-menu]')) closeGroups();
       if (!header.contains(event.target)) {
-        setMoreOpen(false);
+        closeGroups();
         if (header.classList.contains('is-menu-open')) closeDrawer(false);
       }
     });

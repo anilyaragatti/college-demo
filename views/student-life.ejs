@@ -48,7 +48,7 @@
             <% content.photos.forEach(photo => { %>
               <figure data-reveal>
                 <div class="photo-frame photo-frame--life">
-                  <img src="<%= photo.image %>" alt="<%= photo.alt %>" loading="lazy" decoding="async">
+                  <img src="<%= photo.image %>" alt="<%= site.photos.descriptions[photo.image] || photo.alt %>" loading="lazy" decoding="async">
                 </div>
                 <figcaption><%= photo.caption %></figcaption>
               </figure>
