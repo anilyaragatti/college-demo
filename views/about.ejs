@@ -4,7 +4,6 @@
   <body>
     <div class="page-shell" data-page-shell>
       <% const content = site.about; %>
-      <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
       <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
@@ -20,14 +19,18 @@
         <div class="inner-section--tint">
         <section class="inner-section site-shell" aria-labelledby="timeline-title" data-reveal-group>
           <h2 id="timeline-title" data-reveal><%= content.timelineTitle %></h2>
+          <div class="about-history">
           <div class="story-timeline">
             <% content.timeline.forEach(item => { %>
-              <article class="story-step" data-reveal>
-                <span class="story-step__period"><%= item.period %></span>
-                <h3><%= item.title %></h3>
+              <details class="story-step">
+                <summary><span><%= item.period %> — <%= item.title %></span></summary>
                 <p><%= item.text %></p>
-              </article>
+              </details>
             <% }) %>
+          </div>
+          <figure class="about-history__image photo-frame">
+            <img src="<%= site.home.images.campus %>" alt="<%= site.photos.descriptions[site.home.images.campus] || 'Campus illustration' %>" loading="lazy" decoding="async">
+          </figure>
           </div>
         </section>
         </div>

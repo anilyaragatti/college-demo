@@ -16,25 +16,19 @@
       <span class="brand__name">Shri Basaveshwar<br><small>Arts &amp; Commerce Degree College</small></span>
     </a>
     <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
-      <% const direct = ['/', '/about', '/academics', '/admissions', '/contact']; %>
-      <% const groups = [
-        { label: 'College', paths: ['/faculty', '/facilities'] },
-        { label: 'Campus', paths: ['/student-life', '/gallery'] }
-      ]; %>
-      <% direct.forEach(path => { const item = pages.find(page => page.path === path); if (!item) return; %>
-        <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
-      <% }) %>
-      <% groups.forEach((group, index) => { %>
-        <div class="nav-more" data-more-menu>
-          <button type="button" class="nav-more__trigger" aria-expanded="false" aria-controls="navigation-group-<%= index %>">
-            <%= group.label %> <span class="nav-more__chevron" aria-hidden="true">▾</span>
-          </button>
-          <div class="nav-more__panel" id="navigation-group-<%= index %>">
-            <% group.paths.forEach(path => { const item = pages.find(page => page.path === path); if (!item) return; %>
-              <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
-            <% }) %>
-          </div>
-        </div>
+      <% pages.forEach((item, index) => { %>
+        <% if (!item.navGroup) { %>
+          <a href="<%= item.path %>" <%- title === item.title ? 'aria-current="page"' : '' %>><%= item.navLabel %></a>
+        <% } else if (pages.findIndex(page => page.navGroup === item.navGroup) === index) { %>
+          <details class="nav-group">
+            <summary><%= item.navGroup %> <span aria-hidden="true">▾</span></summary>
+            <div class="nav-group__links">
+              <% pages.filter(page => page.navGroup === item.navGroup).forEach(page => { %>
+                <a href="<%= page.path %>" <%- title === page.title ? 'aria-current="page"' : '' %>><%= page.navLabel %></a>
+              <% }) %>
+            </div>
+          </details>
+        <% } %>
       <% }) %>
       <a class="nav-mobile-apply" href="/admissions">Apply Now</a>
     </nav>

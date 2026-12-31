@@ -3,7 +3,6 @@
   <%- include('partials/head', { title }) %>
   <body>
     <div class="page-shell" data-page-shell>
-      <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
       <main id="main-content" tabindex="-1">
         <section class="home-hero" aria-labelledby="hero-title">
@@ -47,7 +46,13 @@
             </div>
             <ul class="home-course-list">
               <% site.home.courses.forEach(course => { %>
-                <li><a href="/academics"><strong><%= course.name %></strong><span><%= course.fullName %></span><span aria-hidden="true">→</span></a></li>
+                <li>
+                  <a href="/academics">
+                    <span class="home-course-list__image photo-frame"><img src="<%= course.image %>" alt="" loading="lazy" decoding="async"></span>
+                    <span class="home-course-list__text"><strong><%= course.name %></strong><span><%= course.fullName %></span></span>
+                    <span class="home-course-list__arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
               <% }) %>
             </ul>
           </div>

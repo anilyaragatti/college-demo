@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3199. The server uses a single port and reports an error if it is busy. Use `npm start` for a normal run without file watching.
 
-To configure the banner, copy `.env.example` to `.env` if you do not already have one. Set `PORT=3199` and `SHOW_PREVIEW_BANNER=true` as needed. Restart the server after changing `.env`.
+Copy `.env.example` to `.env` if you do not already have one. Set `PORT=3199` as needed. Restart the server after changing `.env`.
 
 ## Edit content
 
@@ -23,6 +23,6 @@ Shared college details are in `data/site.js` and navigation is in `data/pages.js
 
 Place approved photos in `public/images/` using the base names referenced in the page data, such as `hero.webp`, `about.jpg` or `academics-students.webp`. The site checks WebP, JPG, JPEG and PNG in that order and uses an illustration when no photo is present. Update the corresponding alt text and captions in the data files to describe the actual photo. Restart the server after adding photos so the image selection is refreshed. Faculty silhouettes remain placeholders until approved content is supplied.
 
-## Preview banner
+## Search indexing
 
-Set `SHOW_PREVIEW_BANNER=false` in `.env` and restart to hide the management preview banner. The `noindex,nofollow` directive remains in place independently of the banner setting.
+The `noindex,nofollow` directive remains in place.

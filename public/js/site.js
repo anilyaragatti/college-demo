@@ -16,29 +16,19 @@
   const toggle = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('.primary-nav');
   const backdrop = document.querySelector('[data-drawer-backdrop]');
-  const groups = [...(header?.querySelectorAll('[data-more-menu]') || [])];
+  const navGroups = [...(nav?.querySelectorAll('.nav-group') || [])];
+  const closeNavGroups = (except = null) => navGroups.forEach(group => {
+    if (group !== except) group.open = false;
+  });
+  navGroups.forEach(group => {
+    group.addEventListener('toggle', () => { if (group.open) closeNavGroups(group); });
+  });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileMq = window.matchMedia('(max-width: 767px)');
-  const compactMq = window.matchMedia('(max-width: 1050px)');
+  const compactMq = window.matchMedia('(max-width: 1180px)');
 
-  const closeGroups = (except = null) => groups.forEach(group => {
-    if (group === except) return;
-    group.querySelector('.nav-more__trigger').setAttribute('aria-expanded', 'false');
-    group.querySelector('.nav-more__panel').hidden = true;
-  });
   if (header && toggle && nav) {
     document.documentElement.classList.add('nav-ready');
-    closeGroups();
-    groups.forEach(group => {
-      const trigger = group.querySelector('.nav-more__trigger');
-      const panel = group.querySelector('.nav-more__panel');
-      trigger.addEventListener('click', () => {
-        const open = trigger.getAttribute('aria-expanded') !== 'true';
-        closeGroups(group);
-        trigger.setAttribute('aria-expanded', String(open));
-        panel.hidden = !open;
-      });
-    });
   }
 
   if (toggle && header && nav) {
@@ -48,7 +38,7 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.querySelector('.sr-only').textContent = 'Open menu';
       if (backdrop) backdrop.hidden = true;
-      closeGroups();
+      closeNavGroups();
       if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener('click', () => {
@@ -68,14 +58,17 @@
     mobileMq.addEventListener('change', () => closeDrawer(false));
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      const openGroup = groups.find(group => group.querySelector('.nav-more__trigger').getAttribute('aria-expanded') === 'true');
-      if (openGroup) { closeGroups(); openGroup.querySelector('.nav-more__trigger').focus(); }
-      else if (header.classList.contains('is-menu-open')) closeDrawer(true);
+      const openGroup = navGroups.find(group => group.open);
+      if (openGroup) {
+        openGroup.open = false;
+        openGroup.querySelector('summary')?.focus();
+        return;
+      }
+      if (header.classList.contains('is-menu-open')) closeDrawer(true);
     });
     document.addEventListener('click', event => {
-      if (!event.target.closest('[data-more-menu]')) closeGroups();
+      if (!event.target.closest('.nav-group')) closeNavGroups();
       if (!header.contains(event.target)) {
-        closeGroups();
         if (header.classList.contains('is-menu-open')) closeDrawer(false);
       }
     });
