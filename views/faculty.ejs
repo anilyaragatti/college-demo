@@ -6,7 +6,7 @@
       <% const content = site.faculty; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
         <section class="inner-section site-shell faculty-directory" aria-labelledby="faculty-title" data-reveal-group>
           <h2 id="faculty-title" data-reveal><%= content.sectionTitle %></h2>
@@ -17,10 +17,9 @@
               <button type="button" data-department-filter="<%= department.id %>" aria-pressed="false"><%= department.name %></button>
             <% }) %>
           </div>
-          <% content.departments.forEach(department => { %>
-            <section class="faculty-group" data-faculty-group="<%= department.id %>" data-reveal>
-              <h3><%= department.name %></h3>
-              <div class="faculty-grid">
+          <div class="faculty-grid" data-reveal>
+            <% content.departments.forEach(department => { %>
+              <div class="faculty-group" data-faculty-group="<%= department.id %>">
                 <% department.faculty.forEach(person => { %>
                   <article class="faculty-card">
                     <div class="faculty-card__visual photo-frame photo-frame--portrait" aria-hidden="true">
@@ -28,6 +27,7 @@
                     </div>
                     <div class="faculty-card__copy">
                       <h4><%= person.name %></h4>
+                      <p class="faculty-card__department"><%= department.name %></p>
                       <dl>
                         <dt><%= content.labels.designation %></dt><dd><%= person.designation %></dd>
                         <dt><%= content.labels.qualification %></dt><dd><%= person.qualification %></dd>
@@ -36,8 +36,8 @@
                   </article>
                 <% }) %>
               </div>
-            </section>
-          <% }) %>
+            <% }) %>
+          </div>
         </section>
         <section class="inner-section inner-section--tint" aria-labelledby="principal-title" data-reveal-group>
           <div class="site-shell principal-panel" data-reveal>
@@ -52,6 +52,7 @@
             </div>
           </div>
         </section>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

@@ -6,7 +6,7 @@
       <% const content = site.academics; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
         <section class="inner-section site-shell" aria-labelledby="programmes-title" data-reveal-group>
           <h2 id="programmes-title" data-reveal><%= content.programmesTitle %></h2>
@@ -14,6 +14,10 @@
           <div class="programme-grid">
             <% content.programmes.forEach(programme => { %>
               <article class="programme-card" data-reveal>
+                <div class="programme-card__image photo-frame">
+                  <img src="<%= programme.image %>" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="programme-card__copy">
                 <p class="programme-card__code"><%= programme.name %></p>
                 <h3><%= programme.fullName %></h3>
                 <dl>
@@ -21,6 +25,7 @@
                   <dt><%= content.labels.eligibility %></dt><dd><%= programme.eligibility %></dd>
                   <dt><%= content.labels.subjects %></dt><dd><%= programme.subjects.join(', ') %></dd>
                 </dl>
+                </div>
               </article>
             <% }) %>
           </div>
@@ -28,9 +33,14 @@
         <section class="inner-section inner-section--tint" aria-labelledby="departments-title" data-reveal-group>
           <div class="site-shell">
             <h2 id="departments-title" data-reveal><%= content.departmentsTitle %></h2>
-            <ul class="values-list" data-reveal>
-              <% content.departments.forEach(department => { %><li><%= department %></li><% }) %>
-            </ul>
+            <div class="department-grid" data-reveal>
+              <% content.departments.forEach(department => { %>
+                <article class="department-card">
+                  <h3><%= department.name %></h3>
+                  <p><%= department.detail %></p>
+                </article>
+              <% }) %>
+            </div>
           </div>
         </section>
         <section class="inner-section site-shell" aria-labelledby="calendar-title" data-reveal-group>
@@ -44,6 +54,7 @@
             <% }) %>
           </div>
         </section>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

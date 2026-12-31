@@ -6,8 +6,18 @@
       <% const content = site.about; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
+        <section class="inner-section site-shell about-overview" aria-labelledby="about-overview-title" data-reveal-group>
+          <div data-reveal>
+            <h2 id="about-overview-title"><%= site.home.aboutTitle %></h2>
+            <p><%= site.home.aboutCopy %></p>
+          </div>
+          <figure class="about-overview__image photo-frame" data-reveal>
+            <img src="<%= site.home.images.hero %>" alt="<%= site.photos.descriptions[site.home.images.hero] || 'College building illustration' %>" loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <div class="inner-section--tint">
         <section class="inner-section site-shell" aria-labelledby="timeline-title" data-reveal-group>
           <h2 id="timeline-title" data-reveal><%= content.timelineTitle %></h2>
           <div class="story-timeline">
@@ -20,7 +30,8 @@
             <% }) %>
           </div>
         </section>
-        <section class="inner-section inner-section--tint" aria-labelledby="leadership-title" data-reveal-group>
+        </div>
+        <section class="inner-section" aria-labelledby="leadership-title" data-reveal-group>
           <div class="site-shell">
             <h2 id="leadership-title" data-reveal><%= content.leadershipTitle %></h2>
             <p class="section-note" data-reveal><%= content.messageNote %></p>
@@ -45,6 +56,7 @@
             </article>
           </div>
         </section>
+        <div class="inner-section--dark">
         <section class="inner-section site-shell" aria-labelledby="values-title" data-reveal-group>
           <h2 id="values-title" data-reveal><%= content.valuesTitle %></h2>
           <p class="section-note" data-reveal><%= content.valuesIntro %></p>
@@ -52,6 +64,8 @@
             <% content.values.forEach(value => { %><li><%= value %></li><% }) %>
           </ul>
         </section>
+        </div>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

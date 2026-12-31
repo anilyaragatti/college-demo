@@ -9,9 +9,9 @@ module.exports = {
   sampleNote: 'Activities and event schedules below are samples pending management confirmation.',
   activitiesTitle: 'Clubs & initiatives',
   activities: [
-    { name: 'NSS & Civic Outreach', text: 'Community service, awareness drives and campus cleanliness programmes (sample).' },
-    { name: 'Sports & Athletics', text: 'Inter-collegiate preparation and daily physical activity on the trust grounds (sample).' },
-    { name: 'Cultural & Literary Forum', text: 'Debates, Kannada and English reading circles, and annual cultural events (sample).' }
+    { name: 'NSS & Civic Outreach', image: image('gallery-poster', 'campus-illustration.svg'), text: 'Community service, awareness drives and campus cleanliness programmes (sample).' },
+    { name: 'Sports & Athletics', image: image('gallery-sports', 'sports-placeholder.svg'), text: 'Inter-collegiate preparation and daily physical activity on the trust grounds (sample).' },
+    { name: 'Cultural & Literary Forum', image: image('gallery-cultural', 'campus-illustration.svg'), text: 'Debates, Kannada and English reading circles, and annual cultural events (sample).' }
   ],
   eventsTitle: 'Annual highlights',
   events: [

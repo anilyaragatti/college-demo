@@ -9,11 +9,17 @@ module.exports = {
   programmesTitle: 'Undergraduate programmes',
   sampleNote: 'Programme details, departments and calendar entries are samples pending college confirmation.',
   programmes: [
-    { name: 'B.A.', fullName: 'Bachelor of Arts', duration: '3 years (sample)', eligibility: 'Completion of 10+2 or an equivalent qualification (sample).', subjects: ['English', 'Kannada', 'History', 'Political Science', 'Economics'] },
-    { name: 'B.Com', fullName: 'Bachelor of Commerce', duration: '3 years (sample)', eligibility: 'Completion of 10+2 or an equivalent qualification (sample).', subjects: ['Financial Accounting', 'Business Economics', 'Business Studies', 'Commerce'] }
+    { name: 'B.A.', fullName: 'Bachelor of Arts', image: image('arts', 'arts-illustration.svg'), duration: '3 years (sample)', eligibility: 'Completion of 10+2 or an equivalent qualification (sample).', subjects: ['English', 'Kannada', 'History', 'Political Science', 'Economics'] },
+    { name: 'B.Com', fullName: 'Bachelor of Commerce', image: image('commerce', 'commerce-illustration.svg'), duration: '3 years (sample)', eligibility: 'Completion of 10+2 or an equivalent qualification (sample).', subjects: ['Financial Accounting', 'Business Economics', 'Business Studies', 'Commerce'] }
   ],
   departmentsTitle: 'Departments',
-  departments: ['Languages', 'History', 'Political Science', 'Economics', 'Commerce'],
+  departments: [
+    { name: 'Languages', detail: 'English and Kannada' },
+    { name: 'History', detail: 'History' },
+    { name: 'Political Science', detail: 'Political Science' },
+    { name: 'Economics', detail: 'Economics and Business Economics' },
+    { name: 'Commerce', detail: 'Financial Accounting, Business Studies and Commerce' }
+  ],
   calendarTitle: 'Sample academic calendar',
   calendar: [
     { period: 'June – July', event: 'Academic year and semester orientation' },

@@ -6,7 +6,7 @@
       <% const content = site.studentLife; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
 
         <section class="inner-section site-shell" aria-labelledby="activities-title" data-reveal-group>
@@ -15,8 +15,13 @@
           <div class="activity-grid">
             <% content.activities.forEach(item => { %>
               <article class="activity-card" data-reveal>
+                <div class="activity-card__image photo-frame">
+                  <img src="<%= item.image %>" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="activity-card__copy">
                 <h3><%= item.name %></h3>
                 <p><%= item.text %></p>
+                </div>
               </article>
             <% }) %>
           </div>
@@ -55,6 +60,7 @@
             <% }) %>
           </div>
         </section>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

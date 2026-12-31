@@ -1,0 +1,122 @@
+/* Shared styles for the eight inner pages only. */
+.inner-hero {
+  position: relative; display: flex; align-items: center; min-height: 300px;
+  overflow: hidden; background: var(--footer-surface); border: 0; isolation: isolate;
+}
+.inner-hero__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.inner-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--footer-surface) 96%, transparent), color-mix(in srgb, var(--footer-surface) 78%, transparent) 55%, color-mix(in srgb, var(--footer-surface) 50%, transparent));
+}
+.inner-hero__content { padding-block: 32px; }
+.inner-breadcrumb { display: flex; align-items: center; gap: 9px; color: #fff; font-size: 14px; margin-bottom: 12px; }
+.inner-breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.inner-hero h1 { color: #fff; font: 650 clamp(36px, 4vw, 56px)/1.12 var(--sans); letter-spacing: -.04em; margin: 0 0 8px; }
+.inner-hero__content > p { color: #fff; font-size: 17px; line-height: 1.7; max-width: 700px; margin: 0; }
+.inner-hero__credit { display: block; margin-top: 8px; color: #fff; font-size: 12px; }
+.inner-hero :focus-visible { outline-color: #F2B544; }
+.inner-page { --inner-space: 56px; }
+.inner-page .inner-section { padding-block: var(--inner-space); }
+.inner-page h2 { font-size: clamp(27px, 3vw, 38px); margin-bottom: 14px; }
+.inner-page h3 { font-family: var(--sans); font-weight: 650; }
+.inner-page .section-note { margin-bottom: 22px; }
+.inner-section--dark { background: var(--footer-surface); color: #fff; }
+.inner-section--dark h2, .inner-section--dark h3, .inner-section--dark p, .inner-section--dark li { color: #fff; }
+.inner-section--dark .values-list li { background: transparent; border-color: #7183A0; }
+.about-overview { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 64px); }
+.about-overview__image { width: 100%; margin: 0; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
+.inner-page .story-timeline { gap: 18px; }
+.inner-page .story-step, .inner-page .leader-card, .inner-page .committee-panel {
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); box-shadow: none;
+}
+.inner-page .story-step { border-left: 3px solid var(--gold); padding: 20px; }
+.inner-page .story-step__period { font-size: 15px; color: var(--link); letter-spacing: 0; }
+.inner-page .leader-card, .inner-page .committee-panel { padding: 22px; }
+.inner-admission-call { background: var(--navy-base); color: #fff; }
+.inner-admission-call__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: var(--inner-space); }
+.inner-admission-call h2, .inner-admission-call p { color: #fff; margin: 0; }
+.inner-admission-call h2 { margin-bottom: 6px; }
+.inner-admission-call .button { background: var(--gold); color: #0E1A33; border-color: var(--gold); flex-shrink: 0; }
+.inner-admission-call .button:hover { background: var(--gold-hover); }
+.inner-admission-call :focus-visible { outline-color: var(--gold); }
+@media (max-width: 767px) {
+  .inner-hero { min-height: 200px; }
+  .inner-hero__content { padding-block: 22px; }
+  .inner-hero h1 { font-size: clamp(30px, 8vw, 40px); }
+  .inner-hero__content > p { font-size: 16px; }
+  .inner-breadcrumb { margin-bottom: 8px; }
+  .inner-page { --inner-space: 36px; }
+  .about-overview { grid-template-columns: 1fr; gap: 18px; }
+  .inner-admission-call__inner { align-items: flex-start; flex-direction: column; }
+}
+
+
+/* Page-specific layouts */
+.inner-page .programme-grid, .department-grid, .admission-information-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+}
+.inner-page .programme-card, .inner-page .faculty-card, .inner-page .activity-card,
+.department-card, .admission-info-card, .contact-info-card, .office-hours {
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); box-shadow: none; overflow: hidden;
+}
+.inner-page .programme-card, .inner-page .activity-card { padding: 0; }
+.programme-card__image, .activity-card__image { aspect-ratio: 16 / 9; }
+.programme-card__copy, .activity-card__copy { padding: 20px; }
+.inner-page .programme-card__code { border-radius: 4px; font-size: 14px; }
+.department-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.department-card, .admission-info-card, .contact-info-card, .office-hours { padding: 20px; }
+.department-card h3, .department-card p, .contact-info-card h2, .office-hours p:last-child { margin-bottom: 0; }
+.inner-page .calendar-row { padding-block: 14px; }
+.inner-page .faculty-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.inner-page .faculty-group { display: contents; }
+.inner-page .faculty-group[hidden] { display: none; }
+.inner-page .faculty-card { max-width: none; }
+.inner-page .faculty-card__visual { aspect-ratio: 16 / 9; }
+.inner-page .faculty-card__copy { padding: 14px; }
+.inner-page .faculty-card h4 { font-size: 20px; margin: 0; }
+.faculty-card__department { color: var(--link) !important; font-size: 14px !important; margin: 4px 0 8px; }
+.inner-page .faculty-card dt { text-transform: none; letter-spacing: 0; }
+.inner-page .principal-panel { border: 1px solid var(--border); border-radius: 6px; box-shadow: none; background: var(--surface); }
+.inner-page .admission-steps li { border: 1px solid var(--border); border-radius: 6px; }
+.inner-page .admission-step__number { background: var(--navy-base); color: #fff; border: 0; }
+.admission-info-card h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.document-checklist { list-style: none; padding: 0; margin: 0; }
+.document-checklist label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; }
+.document-checklist input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--navy-base); flex-shrink: 0; }
+.admission-info-card table { width: 100%; border-collapse: collapse; text-align: left; min-width: 270px; }
+.admission-info-card caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+.admission-info-card th, .admission-info-card td { padding: 10px; border-bottom: 1px solid var(--border); }
+.admission-info-card th { background: var(--tint); }
+.inner-page .admission-detail { border-radius: 6px; }
+.inner-page .facility-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.inner-page .facility-card { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); border: 1px solid var(--border); border-radius: 6px; box-shadow: none; background: var(--surface); }
+.inner-page .facility-card:nth-child(even) { flex-direction: row-reverse; }
+.inner-page .facility-card figure { width: 45%; flex: 0 0 45%; margin: 0; aspect-ratio: 16 / 9; border-radius: 0; }
+.inner-page .facility-card__copy { padding: 18px 24px; }
+.inner-page .activity-grid, .inner-page .gallery-grid { gap: 18px; }
+.inner-page .gallery-tile { border: 1px solid var(--border); border-radius: 6px; box-shadow: none; }
+.inner-page .gallery-tile__link { aspect-ratio: 16 / 10; border-radius: 0; }
+.inner-page .gallery-tile figcaption { padding: 12px 14px; font-size: 14px; }
+.contact-overview { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-card-list { display: grid; gap: 12px; }
+.contact-info-card h2, .office-hours h3 { font-size: 21px; margin-bottom: 6px; }
+.contact-info-card address { font-style: normal; }
+.contact-info-card a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.office-hours { max-width: 600px; }
+.office-hours p { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .inner-page .faculty-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .inner-page .programme-grid, .admission-information-grid, .contact-overview { grid-template-columns: 1fr; }
+  .inner-page .facility-card, .inner-page .facility-card:nth-child(even) { flex-direction: column; align-items: stretch; gap: 0; }
+  .inner-page .facility-card figure { width: 100%; flex-basis: auto; }
+  .inner-page .activity-grid { grid-template-columns: 1fr; }
+  .inner-page .faculty-card__copy { padding: 10px; }
+}
+@media (max-width: 480px) {
+  .department-grid { grid-template-columns: 1fr; }
+}
+

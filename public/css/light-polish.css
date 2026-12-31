@@ -1,0 +1,74 @@
+/* Light-theme finishing. Dark-theme rules remain in college-ui.css. */
+:root:not([data-theme="dark"]) {
+  --tint: #EDF3FA;
+  --text: #26354A;
+  --secondary: #43536A;
+  --border: #CAD7E8;
+  --control-border: #657894;
+  --link: #244E83;
+  --accent: #A46A0C;
+  --focus: #244E83;
+  --light-card-shadow: 0 3px 14px rgb(30 58 110 / 8%);
+  --light-card-hover: 0 6px 20px rgb(30 58 110 / 13%);
+  --light-banner-ink: #142B50;
+}
+:root:not([data-theme="dark"]) .contact-bar { background: var(--navy-base); }
+:root:not([data-theme="dark"]) .site-header {
+  border-bottom: 1px solid var(--border);
+}
+:root:not([data-theme="dark"]) .site-header.is-shrunk {
+  box-shadow: 0 3px 12px rgb(30 58 110 / 10%);
+}
+:root:not([data-theme="dark"]) .primary-nav > a[aria-current="page"],
+:root:not([data-theme="dark"]) .nav-more:has(a[aria-current="page"]) .nav-more__trigger {
+  color: var(--navy-base);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+:root:not([data-theme="dark"]) .nav-more__panel {
+  border-color: var(--border);
+  box-shadow: var(--light-card-shadow);
+}
+:root:not([data-theme="dark"]) :is(.inner-section--tint, .home-courses, .museum-section, .campus-section) {
+  background-color: var(--tint);
+}
+:root:not([data-theme="dark"]) .home-hero__shade,
+:root:not([data-theme="dark"]) .inner-hero::before {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--light-banner-ink) 96%, transparent), color-mix(in srgb, var(--light-banner-ink) 78%, transparent) 48%, color-mix(in srgb, var(--light-banner-ink) 38%, transparent));
+}
+:root:not([data-theme="dark"]) .home-hero h1,
+:root:not([data-theme="dark"]) .inner-hero h1 {
+  text-shadow: 0 1px 3px rgb(14 26 51 / 22%);
+}
+:root:not([data-theme="dark"]) :is(
+  .inner-page .programme-card, .inner-page .faculty-card, .inner-page .activity-card,
+  .inner-page .leader-card, .inner-page .committee-panel, .inner-page .story-step,
+  .department-card, .admission-info-card, .contact-info-card, .office-hours,
+  .inner-page .facility-card, .inner-page .gallery-tile, .inner-page .principal-panel,
+  .inner-page .admission-detail, .home-course-list a
+) {
+  border-color: var(--border);
+  box-shadow: var(--light-card-shadow);
+}
+:root:not([data-theme="dark"]) :is(.inner-page .gallery-tile, .home-course-list a):hover {
+  border-color: var(--control-border);
+  box-shadow: var(--light-card-hover);
+}
+:root:not([data-theme="dark"]) :is(.inner-page .programme-card__code, .faculty-card__department) {
+  color: var(--navy-base) !important;
+}
+:root:not([data-theme="dark"]) :is(.inner-admission-call, .closing-banner) {
+  background-color: var(--navy-base);
+}
+:root:not([data-theme="dark"]) :is(.photo-frame, .contact-map__frame) {
+  border-color: var(--border);
+}
+:root:not([data-theme="dark"]) .inner-hero { border-bottom: 3px solid var(--gold); }
+@media (max-width: 767px) {
+  :root:not([data-theme="dark"]) .home-hero__shade {
+    background: color-mix(in srgb, var(--light-banner-ink) 82%, transparent);
+  }
+}
+

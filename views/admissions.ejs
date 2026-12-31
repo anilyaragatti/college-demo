@@ -6,7 +6,7 @@
       <% const content = site.admissions; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
         <section class="inner-section site-shell" aria-labelledby="steps-title" data-reveal-group>
           <h2 id="steps-title" data-reveal><%= content.stepsTitle %></h2>
@@ -19,51 +19,57 @@
             <% }) %>
           </ol>
         </section>
-        <section class="inner-section inner-section--tint" aria-labelledby="information-title" data-reveal-group>
+        <section class="inner-section inner-section--tint" aria-label="<%= content.detailsTitle %>" data-reveal-group>
           <div class="site-shell">
-            <h2 id="information-title" data-reveal><%= content.detailsTitle %></h2>
+            <% const documents = content.sections.find(section => section.id === 'documents'); %>
+            <% const fees = content.sections.find(section => section.id === 'fees'); %>
             <p class="section-note" data-reveal><%= content.sampleNote %></p>
-            <div class="admission-accordions">
-              <% content.sections.forEach(section => { %>
-                <details class="admission-detail" data-reveal>
-                  <summary>
-                    <span><%= section.title %></span>
-                    <span class="admission-detail__icon" aria-hidden="true"></span>
-                  </summary>
-                  <div class="admission-detail__body">
-                    <% if (section.type === 'table') { %>
-                      <div class="table-scroll">
-                        <table>
-                          <caption><%= section.heading %></caption>
-                          <thead>
-                            <tr><% section.columns.forEach(column => { %><th scope="col"><%= column %></th><% }) %></tr>
-                          </thead>
-                          <tbody>
-                            <% section.rows.forEach(row => { %>
-                              <tr><% row.forEach(cell => { %><td><%= cell %></td><% }) %></tr>
-                            <% }) %>
-                          </tbody>
-                        </table>
-                      </div>
-                    <% } else { %>
-                      <ul><% section.items.forEach(item => { %><li><%= item %></li><% }) %></ul>
-                    <% } %>
-                  </div>
-                </details>
-              <% }) %>
+            <div class="admission-information-grid">
+              <section class="admission-info-card" data-reveal>
+                <h2><%= documents.title %></h2>
+                <ul class="document-checklist">
+                  <% documents.items.forEach(item => { %>
+                    <li><label><input type="checkbox"> <span><%= item %></span></label></li>
+                  <% }) %>
+                </ul>
+              </section>
+              <section class="admission-info-card" data-reveal>
+                <h2><%= fees.title %></h2>
+                <div class="table-scroll">
+                  <table>
+                    <caption><%= fees.heading %></caption>
+                    <thead><tr><% fees.columns.forEach(column => { %><th scope="col"><%= column %></th><% }) %></tr></thead>
+                    <tbody><% fees.rows.forEach(row => { %><tr><% row.forEach(cell => { %><td><%= cell %></td><% }) %></tr><% }) %></tbody>
+                  </table>
+                </div>
+              </section>
             </div>
           </div>
         </section>
-        <section class="inner-section site-shell" aria-labelledby="office-title" data-reveal-group>
-          <div class="admission-contact" data-reveal>
-            <div>
-              <h2 id="office-title"><%= content.contactTitle %></h2>
-              <p><%= content.contactText %></p>
-            </div>
-            <a class="button button--navy" href="tel:<%= site.phone %>"><%= content.callLabel %> <span class="btn-arrow" aria-hidden="true">→</span></a>
-            <span class="admission-contact__phone"><%= site.phone %></span>
+        <section class="inner-section site-shell" aria-labelledby="information-title" data-reveal-group>
+          <h2 id="information-title" data-reveal><%= content.detailsTitle %></h2>
+          <div class="admission-accordions">
+            <% content.sections.filter(section => !['documents', 'fees'].includes(section.id)).forEach(section => { %>
+              <details class="admission-detail" data-reveal>
+                <summary><span><%= section.title %></span><span class="admission-detail__icon" aria-hidden="true"></span></summary>
+                <div class="admission-detail__body">
+                  <% if (section.type === 'table') { %>
+                    <div class="table-scroll">
+                      <table>
+                        <caption><%= section.heading %></caption>
+                        <thead><tr><% section.columns.forEach(column => { %><th scope="col"><%= column %></th><% }) %></tr></thead>
+                        <tbody><% section.rows.forEach(row => { %><tr><% row.forEach(cell => { %><td><%= cell %></td><% }) %></tr><% }) %></tbody>
+                      </table>
+                    </div>
+                  <% } else { %>
+                    <ul><% section.items.forEach(item => { %><li><%= item %></li><% }) %></ul>
+                  <% } %>
+                </div>
+              </details>
+            <% }) %>
           </div>
         </section>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

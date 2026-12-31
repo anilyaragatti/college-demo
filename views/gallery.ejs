@@ -6,7 +6,7 @@
       <% const content = site.gallery; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
         <section class="inner-section site-shell gallery-section" aria-labelledby="gallery-title" data-reveal-group>
           <h2 id="gallery-title" data-reveal><%= content.sectionTitle %></h2>
@@ -40,6 +40,7 @@
             <button type="button" data-lightbox-next><%= content.labels.next %></button>
           </div>
         </dialog>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

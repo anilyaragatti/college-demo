@@ -6,17 +6,22 @@
       <% const content = site.contact; %>
       <% if (showPreviewBanner) { %><aside class="preview-banner">Preview for management - content to be verified</aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="inner-page">
         <%- include('partials/page-hero', { content }) %>
-        <section class="inner-section site-shell contact-layout" aria-labelledby="office-title" data-reveal-group>
-          <div class="contact-details" data-reveal>
-            <h2 id="office-title"><%= content.detailsTitle %></h2>
-            <dl>
-              <dt><%= content.labels.address %></dt><dd><address><%= site.address %></address></dd>
-              <dt><%= content.labels.phone %></dt><dd><a href="tel:<%= site.phone %>"><%= site.phone %></a></dd>
-              <dt><%= content.labels.email %></dt><dd><a href="mailto:<%= site.email %>"><%= site.email %></a></dd>
-              <dt><%= content.labels.hours %></dt><dd><%= content.hours %><p><%= content.hoursNote %></p></dd>
-            </dl>
+        <section class="inner-section site-shell contact-overview" aria-label="<%= content.detailsTitle %>" data-reveal-group>
+          <div class="contact-card-list">
+            <article class="contact-info-card" data-reveal>
+              <h2><%= content.labels.address %></h2>
+              <address><%= site.address %></address>
+            </article>
+            <article class="contact-info-card" data-reveal>
+              <h2><%= content.labels.phone %></h2>
+              <a href="tel:<%= site.phone %>"><%= site.phone %></a>
+            </article>
+            <article class="contact-info-card" data-reveal>
+              <h2><%= content.labels.email %></h2>
+              <a href="mailto:<%= site.email %>"><%= site.email %></a>
+            </article>
           </div>
           <div class="contact-map" data-reveal>
             <h2><%= content.mapTitle %></h2>
@@ -24,9 +29,20 @@
             <div class="contact-map__frame">
               <iframe src="<%= content.mapUrl %>" title="<%= content.mapTitle %> — <%= content.mapQuery %>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <a class="text-link" href="<%= content.mapLink %>" target="_blank" rel="noopener noreferrer"><%= content.mapLinkLabel %> <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="text-link" href="<%= content.mapLink %>" target="_blank" rel="noopener noreferrer"><%= content.mapLinkLabel %> <span aria-hidden="true">→</span></a>
           </div>
         </section>
+        <section class="inner-section inner-section--tint" aria-labelledby="office-title" data-reveal-group>
+          <div class="site-shell">
+            <h2 id="office-title" data-reveal><%= content.detailsTitle %></h2>
+            <div class="office-hours" data-reveal>
+              <h3><%= content.labels.hours %></h3>
+              <p><%= content.hours %></p>
+              <p class="section-note"><%= content.hoursNote %></p>
+            </div>
+          </div>
+        </section>
+        <%- include('partials/admission-call') %>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>

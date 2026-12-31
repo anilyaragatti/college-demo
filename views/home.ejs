@@ -40,7 +40,7 @@
             <div class="courses-section__heading">
               <div>
                 <div class="section-kicker">Our courses</div>
-                <h2>Explore your path</h2>
+                <h2>Undergraduate courses</h2>
                 <p><%= site.home.coursesIntro %></p>
               </div>
               <a class="text-link" href="/academics">View all courses <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -64,6 +64,19 @@
             </div>
         </div>
 
+        <section class="museum-section section-space" id="mathematics-museum" data-reveal-group>
+          <div class="site-shell museum-section__inner">
+            <div class="museum-section__image photo-frame photo-frame--feature" data-reveal>
+              <img src="<%= site.home.images.museum %>" alt="Mathematics Museum" loading="lazy" decoding="async">
+            </div>
+            <div class="museum-section__copy" data-reveal>
+              <h2>Mathematics Museum</h2>
+              <p><%= site.museumNote %></p>
+              <a class="text-link" href="/facilities">Learn more <span class="btn-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </section>
+
         <section class="campus-section" id="campus-life" data-reveal-group>
           <div class="campus-section__copy" data-reveal>
             <div class="section-kicker section-kicker--light">Campus life</div>
@@ -73,20 +86,6 @@
           </div>
           <div class="campus-section__image photo-frame photo-frame--campus" data-reveal>
             <img src="<%= site.home.images.campus %>" alt="<%= site.photos.descriptions[site.home.images.campus] || 'Campus life illustration' %>" loading="lazy" decoding="async">
-          </div>
-        </section>
-
-        <section class="museum-section section-space" id="mathematics-museum" data-reveal-group>
-          <div class="site-shell museum-section__inner">
-            <div class="museum-section__image photo-frame photo-frame--feature" data-reveal>
-              <img src="<%= site.home.images.museum %>" alt="Mathematics Museum" loading="lazy" decoding="async">
-            </div>
-            <div class="museum-section__copy" data-reveal>
-              <div class="section-kicker">A place for curiosity</div>
-              <h2>Mathematics<br>Museum</h2>
-              <p><%= site.museumNote %></p>
-              <a class="text-link" href="/facilities">Learn more <span class="btn-arrow" aria-hidden="true">→</span></a>
-            </div>
           </div>
         </section>
 
