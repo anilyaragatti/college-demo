@@ -1,4 +1,17 @@
 (() => {
+  const themeButton = document.querySelector('.theme-toggle');
+  const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    themeButton?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    const browserColor = document.getElementById('browser-theme-color');
+    if (browserColor) browserColor.content = theme === 'dark' ? '#0E1A33' : '#1E3A6E';
+  };
+  applyTheme(document.documentElement.dataset.theme || 'light');
+  themeButton?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try { localStorage.setItem('college-theme', theme); } catch (error) {}
+  });
   const header = document.querySelector('[data-header]');
   const toggle = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('.primary-nav');
@@ -107,24 +120,50 @@
   const strip = document.querySelector('.home-photo-strip');
   if (strip) {
     const track = strip.querySelector('.home-photo-strip__track');
-    const control = strip.querySelector('.photo-strip-toggle');
-    if (!track || !control || track.children.length < 2) return;
-    const clones = [...track.children].map((item) => {
+    const viewport = strip.querySelector('.home-photo-strip__viewport');
+    if (!track || !viewport || track.children.length < 2) return;
+    const clones = [...track.children].map(item => {
       const clone = item.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+      clone.querySelectorAll('img').forEach(img => { img.alt = ''; });
       return clone;
     });
-    clones.forEach((c) => track.appendChild(c));
+    clones.forEach(clone => track.appendChild(clone));
+
     let paused = false;
+    let tapStart = null;
     const syncStrip = () => {
       strip.classList.toggle('strip-running', !reducedMotion.matches);
       strip.classList.toggle('strip-paused', paused);
-      control.hidden = reducedMotion.matches;
-      control.textContent = paused ? control.dataset.playLabel : control.dataset.pauseLabel;
+      viewport.setAttribute('aria-label', reducedMotion.matches
+        ? 'College photo strip'
+        : 'College photo strip. Press Space to ' + (paused ? 'resume' : 'pause') + '.');
     };
-    control.addEventListener('click', () => { paused = !paused; syncStrip(); });
-    strip.addEventListener('touchstart', () => { paused = true; syncStrip(); }, { passive: true });
+    const togglePlayback = () => {
+      if (reducedMotion.matches) return;
+      paused = !paused;
+      syncStrip();
+    };
+    viewport.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') strip.classList.add('strip-hovered');
+    });
+    viewport.addEventListener('pointerleave', () => strip.classList.remove('strip-hovered'));
+    viewport.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch') tapStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    viewport.addEventListener('pointerup', event => {
+      if (tapStart && event.pointerId === tapStart.id) {
+        if (Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) < 14) togglePlayback();
+        tapStart = null;
+      }
+    });
+    viewport.addEventListener('pointercancel', () => { tapStart = null; });
+    viewport.addEventListener('keydown', event => {
+      if (event.key === ' ' && !event.repeat) {
+        event.preventDefault();
+        togglePlayback();
+      }
+    });
     reducedMotion.addEventListener('change', syncStrip);
     syncStrip();
   }

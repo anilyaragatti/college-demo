@@ -4,6 +4,17 @@
   <meta name="robots" content="noindex,nofollow">
   <title><%= title %> | <%= site.name %></title>
   <meta name="theme-color" content="#1E3A6E" id="browser-theme-color">
+  <script>
+    (() => {
+      let theme = 'light';
+      try {
+        const saved = localStorage.getItem('college-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('browser-theme-color').content = theme === 'dark' ? '#0E1A33' : '#1E3A6E';
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="stylesheet" href="/css/site.css">
   <% if (typeof pageStyles !== 'undefined' && pageStyles) { %><link rel="stylesheet" href="/css/pages.css"><% } %>

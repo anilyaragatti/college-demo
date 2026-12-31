@@ -92,7 +92,7 @@
 
         <section class="home-photo-strip site-shell" aria-labelledby="home-gallery-title">
           <div class="home-gallery-heading"><h2 id="home-gallery-title">Gallery</h2><a class="text-link" href="/gallery">View gallery <span aria-hidden="true">→</span></a></div>
-          <div class="home-photo-strip__viewport" tabindex="0" aria-label="College photo strip">
+          <div class="home-photo-strip__viewport" tabindex="0" role="region" aria-label="College photo strip. Press Space to pause or resume.">
             <div class="home-photo-strip__track">
               <% site.home.strip.forEach(photo => { %>
                 <div class="photo-frame photo-frame--strip">
@@ -101,7 +101,6 @@
               <% }) %>
             </div>
           </div>
-          <button type="button" class="photo-strip-toggle" hidden data-pause-label="<%= site.home.stripLabels.pause %>" data-play-label="<%= site.home.stripLabels.play %>"><%= site.home.stripLabels.pause %></button>
         </section>
 
         <section class="closing-banner" data-reveal-group>

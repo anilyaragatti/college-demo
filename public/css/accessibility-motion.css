@@ -12,7 +12,8 @@
 .home-photo-strip__track { display: flex; width: max-content; gap: 12px; }
 .home-photo-strip.strip-running .home-photo-strip__viewport { overflow: hidden; }
 .strip-running .home-photo-strip__track { animation: photo-strip 44s linear infinite; }
-.strip-running:hover .home-photo-strip__track, .strip-running:focus-within .home-photo-strip__track, .strip-running.strip-paused .home-photo-strip__track { animation-play-state: paused; }
+.strip-running.strip-paused .home-photo-strip__track,
+.strip-running.strip-hovered .home-photo-strip__track { animation-play-state: paused; }
 @keyframes photo-strip { to { transform: translate3d(calc(-50% - 6px), 0, 0); } }
 .photo-strip-toggle { min-height: 44px; margin-top: 10px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; color: var(--navy); background: var(--white); cursor: pointer; font-size: 12px; font-weight: 500; }
 
@@ -20,5 +21,6 @@
   .page-shell, .primary-nav, .drawer-backdrop, .nav-more__chevron, .btn-arrow, .course-card, .course-card img, [data-reveal] { transition: none !important; }
   .strip-running .home-photo-strip__track { animation: none !important; }
   .strip-running .home-photo-strip__viewport { overflow-x: auto; }
+  .home-photo-strip__track [aria-hidden="true"] { display: none; }
   .header-progress { display: none; }
 }
