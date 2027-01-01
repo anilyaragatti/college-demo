@@ -10,7 +10,7 @@
     <div>
       <h2>Quick links</h2>
       <ul class="footer-links">
-        <% pages.filter(item => !item.navOnly).forEach(item => { %>
+        <% pages.forEach(item => { %>
           <li><a href="<%= item.path %>"><%= item.navLabel %></a></li>
         <% }) %>
       </ul>

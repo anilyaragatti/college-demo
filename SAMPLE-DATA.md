@@ -51,13 +51,6 @@ The following homepage labels and copy are illustrative and need management veri
 - Gallery photographs, illustrations and captions are examples until approved college photographs are supplied.
 - Use `gallery-hero`, `gallery-campus`, `gallery-library`, `gallery-museum`, `gallery-orientation`, `gallery-sports`, `gallery-nss` and `gallery-cultural` in `public/images`.
 
-## PU College
-
-- Arts and Commerce subject combinations and the two languages are samples. Confirm the approved combinations and languages.
-- Admission steps and the document checklist are samples. Confirm them with the office.
-- Student activities and the FAQ answers about availability and requirements need review.
-- Banner and facility images are illustrative. Replace them with approved college photos.
-
 ## Contact
 
 - `example@example.com` is the sample email address.

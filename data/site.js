@@ -21,6 +21,5 @@ module.exports = {
   facilities: require('./facilities'),
   studentLife: require('./student-life'),
   gallery: require('./gallery'),
-  contact: require('./contact'),
-  puCollege: require('./pu-college')
+  contact: require('./contact')
 };
