@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title, puStyles: true }) %>
+  <body>
+    <div class="page-shell" data-page-shell>
+      <% const content = site.puCollege; %>
+      <% if (showPreviewBanner) { %><aside class="preview-banner"><%= site.previewBannerText %></aside><% } %>
+      <%- include('partials/header', { pages: site.pages }) %>
+      <main id="main-content" tabindex="-1" class="pu-page">
+        <section class="pu-hero" aria-labelledby="pu-title">
+          <img src="<%= content.image %>" alt="" fetchpriority="high">
+          <div class="site-shell pu-hero__content">
+            <h1 id="pu-title"><%= content.title %></h1>
+            <p><%= content.introduction %></p>
+            <% if (site.photos.descriptions[content.image]) { %><small><%= site.photos.note %></small><% } %>
+          </div>
+        </section>
+
+        <section class="pu-section site-shell" aria-labelledby="pu-about">
+          <h2 id="pu-about"><%= content.aboutTitle %></h2>
+          <p><%= content.aboutText %></p>
+        </section>
+
+        <section class="pu-section pu-tint" aria-labelledby="pu-streams">
+          <div class="site-shell">
+            <h2 id="pu-streams"><%= content.streamsTitle %></h2>
+            <p class="pu-note"><%= content.streamsNote %></p>
+            <div class="pu-grid pu-grid--two">
+              <% content.streams.forEach(stream => { %>
+                <article class="pu-card">
+                  <h3><%= stream.name %></h3>
+                  <ul><% stream.subjects.forEach(subject => { %><li><%= subject %></li><% }) %></ul>
+                </article>
+              <% }) %>
+            </div>
+            <p class="pu-languages"><strong><%= content.languageLabel %></strong> · <%= content.languages.join(', ') %></p>
+          </div>
+        </section>
+
+        <section class="pu-section site-shell" aria-labelledby="pu-admissions">
+          <h2 id="pu-admissions"><%= content.admissionTitle %></h2>
+          <p class="pu-note"><%= content.admissionNote %></p>
+          <ol class="pu-steps">
+            <% content.steps.forEach(step => { %><li><%= step %></li><% }) %>
+          </ol>
+        </section>
+
+        <section class="pu-section pu-tint" aria-labelledby="pu-documents">
+          <div class="site-shell">
+            <h2 id="pu-documents"><%= content.documentsTitle %></h2>
+            <p class="pu-note"><%= content.documentsNote %></p>
+            <ul class="pu-documents">
+              <% content.documents.forEach(document => { %><li><%= document %></li><% }) %>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pu-section site-shell" aria-labelledby="pu-facilities">
+          <h2 id="pu-facilities"><%= content.facilitiesTitle %></h2>
+          <p class="pu-note"><%= content.facilitiesNote %></p>
+          <div class="pu-grid pu-grid--three">
+            <% content.facilities.forEach(facility => { %>
+              <article class="pu-card pu-facility">
+                <img src="<%= facility.image %>" alt="" loading="lazy" decoding="async">
+                <h3><%= facility.name %></h3>
+              </article>
+            <% }) %>
+          </div>
+        </section>
+
+        <section class="pu-section pu-tint" aria-labelledby="pu-activities">
+          <div class="site-shell">
+            <h2 id="pu-activities"><%= content.activitiesTitle %></h2>
+            <p class="pu-note"><%= content.activitiesNote %></p>
+            <ul class="pu-activities">
+              <% content.activities.forEach(activity => { %><li><%= activity %></li><% }) %>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pu-section site-shell" aria-labelledby="pu-faq">
+          <h2 id="pu-faq"><%= content.faqTitle %></h2>
+          <div class="pu-faq">
+            <% content.faqs.forEach(faq => { %>
+              <details>
+                <summary><%= faq.question %></summary>
+                <p><%= faq.answer %></p>
+              </details>
+            <% }) %>
+          </div>
+        </section>
+
+        <section class="pu-contact" aria-labelledby="pu-contact">
+          <div class="site-shell pu-contact__inner">
+            <div>
+              <h2 id="pu-contact"><%= content.contactTitle %></h2>
+              <address><%= site.address %></address>
+            </div>
+            <a class="button" href="tel:<%= site.phone %>"><%= content.callLabel %> · <%= site.phone %></a>
+          </div>
+        </section>
+      </main>
+      <%- include('partials/footer', { pages: site.pages }) %>
+    </div>
+    <script src="/js/site.js" defer></script>
+  </body>
+</html>

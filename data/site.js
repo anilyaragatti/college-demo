@@ -9,6 +9,7 @@ module.exports = {
   address: 'Kalloli, Taluk Mudalagi, District Belagavi, Karnataka 591224',
   phone: '8660109848',
   email: 'example@example.com',
+  previewBannerText: 'Preview for management - content to be verified',
   museumNote: 'Mathematics Museum donated by the 1999 batch alumni.',
   photos: require('./photos'),
   pages: require('./pages'),
@@ -20,5 +21,6 @@ module.exports = {
   facilities: require('./facilities'),
   studentLife: require('./student-life'),
   gallery: require('./gallery'),
-  contact: require('./contact')
+  contact: require('./contact'),
+  puCollege: require('./pu-college')
 };

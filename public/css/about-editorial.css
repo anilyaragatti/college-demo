@@ -1,0 +1,79 @@
+/* About page only. */
+.about-page { --inner-space: 56px; }
+.about-page .inner-section { padding-block: var(--inner-space); }
+.about-page .inner-hero__layout { padding-block: 20px; }
+.about-page .inner-hero__visual { max-height: 160px; }
+.about-page .inner-hero h1 { font-size: clamp(38px, 4vw, 56px); }
+.about-page .about-overview { gap: clamp(28px, 5vw, 64px); }
+.about-page .about-overview__image { border: 0; }
+.about-page .about-overview p { max-width: 58ch; }
+.about-facts {
+  display: grid; grid-template-columns: .8fr .8fr 1.4fr; gap: 12px;
+  margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--border);
+}
+.about-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.about-facts dt { color: var(--secondary); font-size: 14px; }
+.about-facts dd {
+  margin: 0; color: var(--heading); font: 700 clamp(19px, 2vw, 26px)/1.25 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.about-page .about-history { grid-template-columns: 1fr 1fr; align-items: center; }
+.about-page .story-timeline { margin-top: 0; }
+.about-page .story-step::before { display: none; }
+.about-page .story-step { background: var(--surface); }
+.about-page .story-step summary { color: var(--heading); }
+.about-page .about-history__image { width: 100%; }
+.about-page .leadership-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.about-page .leader-card, .about-page .committee-panel {
+  border: 1px solid var(--border); border-radius: 5px; box-shadow: none;
+}
+.about-page .leader-card { padding: 0; overflow: hidden; }
+.leader-card__photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--campus-tint); }
+.leader-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.leader-card__photo span {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 4px 8px;
+  background: #d9e6f2; color: #26354a; text-align: center; font-size: 13px;
+}
+.leader-card__body { padding: clamp(16px, 2vw, 24px); }
+.about-page .leader-card .section-kicker, .about-page .committee-panel .section-kicker {
+  color: var(--link); font-size: 15px;
+}
+.about-page .leader-card h3, .about-page .committee-panel h3 { font-size: clamp(21px, 2vw, 28px); }
+.about-page .committee-panel { margin-top: 16px; align-items: center; grid-template-columns: 1fr; }
+.about-page .values-list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+}
+.about-page .values-list li {
+  border-radius: 4px; padding: 14px; color: #fff; font-size: 16px; text-align: center;
+}
+.about-visit { background: var(--navy-base); color: #fff; }
+.about-visit__inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding-block: var(--inner-space);
+}
+.about-visit h2 { color: #fff; margin-bottom: 8px; }
+.about-visit address { font-style: normal; }
+.about-visit__link { display: inline-block; margin-top: 8px; color: #f2b544; text-decoration: underline; text-underline-offset: 3px; }
+.about-visit .about-visit__call { background: #f2b544; color: #0e1a33; border-color: #f2b544; flex-shrink: 0; }
+.about-visit .about-visit__call:hover { background: #f8c969; }
+.about-visit :focus-visible { outline-color: #fff; }
+@media (max-width: 900px) {
+  .about-page .about-history { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .about-page { --inner-space: 36px; }
+  .about-page .inner-hero__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(86px, 28%);
+    gap: 12px; padding-block: 16px;
+  }
+  .about-page .inner-hero__visual { aspect-ratio: 4 / 3; max-height: none; }
+  .about-page .inner-hero h1 { font-size: clamp(32px, 8vw, 40px); }
+  .about-page .inner-hero__content > p { font-size: 16px; }
+  .about-page .inner-hero__credit { font-size: 11px; line-height: 1.4; }
+  .about-page .about-overview { grid-template-columns: 1fr; gap: 18px; }
+  .about-page .leadership-grid, .about-page .committee-panel { grid-template-columns: 1fr; }
+  .about-page .values-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-facts { grid-template-columns: .8fr .8fr 1.4fr; gap: 8px; }
+  .about-facts dd { font-size: 18px; }
+  .about-visit__inner { align-items: flex-start; flex-direction: column; }
+}

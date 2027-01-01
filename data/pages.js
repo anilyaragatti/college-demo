@@ -7,5 +7,6 @@ module.exports = [
   { path: '/facilities', title: 'Facilities', navLabel: 'Facilities', navGroup: 'Campus' },
   { path: '/student-life', title: 'Student Life', navLabel: 'Student Life', navGroup: 'Campus' },
   { path: '/gallery', title: 'Gallery', navLabel: 'Gallery', navGroup: 'Campus' },
-  { path: '/contact', title: 'Contact', navLabel: 'Contact' }
+  { path: '/contact', title: 'Contact', navLabel: 'Contact' },
+  { path: '/pu-college', title: 'Pre-University College', navLabel: 'PU College', navGroup: 'More', navOnly: true }
 ];

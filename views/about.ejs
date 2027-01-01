@@ -1,16 +1,22 @@
  <!doctype html>
 <html lang="en">
-  <%- include('partials/head', { title, pageStyles: true }) %>
+  <%- include('partials/head', { title, pageStyles: true, aboutStyles: true }) %>
   <body>
     <div class="page-shell" data-page-shell>
       <% const content = site.about; %>
+      <% if (showPreviewBanner) { %><aside class="preview-banner"><%= site.previewBannerText %></aside><% } %>
       <%- include('partials/header', { pages: site.pages }) %>
-      <main id="main-content" tabindex="-1" class="inner-page">
+      <main id="main-content" tabindex="-1" class="inner-page about-page">
         <%- include('partials/page-hero', { content }) %>
         <section class="inner-section site-shell about-overview" aria-labelledby="about-overview-title" data-reveal-group>
           <div data-reveal>
-            <h2 id="about-overview-title"><%= site.home.aboutTitle %></h2>
+            <h2 id="about-overview-title"><%= content.overviewTitle %></h2>
             <p><%= site.home.aboutCopy %></p>
+            <dl class="about-facts">
+              <div><dt><%= content.factLabels.founded %></dt><dd><%= site.founded %></dd></div>
+              <div><dt><%= content.factLabels.institutions %></dt><dd><%= site.institutionCount %></dd></div>
+              <div><dt><%= content.factLabels.location %></dt><dd><%= content.location %></dd></div>
+            </dl>
           </div>
           <figure class="about-overview__image photo-frame" data-reveal>
             <img src="<%= site.home.images.hero %>" alt="<%= site.photos.descriptions[site.home.images.hero] || 'College building illustration' %>" loading="lazy" decoding="async">
@@ -21,8 +27,8 @@
           <h2 id="timeline-title" data-reveal><%= content.timelineTitle %></h2>
           <div class="about-history">
           <div class="story-timeline">
-            <% content.timeline.forEach(item => { %>
-              <details class="story-step">
+            <% content.timeline.forEach((item, index) => { %>
+              <details class="story-step" <%- index === 0 ? 'open' : '' %>>
                 <summary><span><%= item.period %> — <%= item.title %></span></summary>
                 <p><%= item.text %></p>
               </details>
@@ -41,17 +47,19 @@
             <div class="leadership-grid">
               <% content.leaders.forEach(leader => { %>
                 <article class="leader-card" data-reveal>
+                  <div class="leader-card__photo">
+                    <img src="<%= leader.photo %>" alt="<%= leader.photo === content.photoPlaceholder ? 'Photo placeholder for ' + leader.role : site[leader.nameKey] %>" loading="lazy" decoding="async">
+                    <% if (leader.photo === content.photoPlaceholder) { %><span><%= content.photoPendingLabel %></span><% } %>
+                  </div>
+                  <div class="leader-card__body">
                   <p class="section-kicker"><%= leader.role %></p>
-                  <h3><%= leader.name %></h3>
+                  <h3><%= site[leader.nameKey] %></h3>
                   <p><%= leader.message %></p>
+                  </div>
                 </article>
               <% }) %>
             </div>
             <article class="committee-panel" data-reveal>
-              <div>
-                <p class="section-kicker"><%= content.secretaryRole %></p>
-                <h3><%= site.secretary %></h3>
-              </div>
               <div>
                 <h3><%= content.committeeTitle %></h3>
                 <p><%= content.committeeText %></p>
@@ -68,7 +76,16 @@
           </ul>
         </section>
         </div>
-        <%- include('partials/admission-call') %>
+        <section class="about-visit" aria-labelledby="about-visit-title">
+          <div class="site-shell about-visit__inner">
+            <div>
+              <h2 id="about-visit-title"><%= content.visitTitle %></h2>
+              <address><%= site.address %></address>
+              <a class="about-visit__link" href="/contact"><%= content.contactLabel %></a>
+            </div>
+            <a class="button about-visit__call" href="tel:<%= site.phone %>"><%= content.callLabel %> · <%= site.phone %></a>
+          </div>
+        </section>
       </main>
       <%- include('partials/footer', { pages: site.pages }) %>
     </div>
